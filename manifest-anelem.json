@@ -1,0 +1,10 @@
+{
+  "name": "アネレム PK/PD",
+  "short_name": "アネレムPK/PD",
+  "start_url": "./anelem.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "orientation": "portrait"
+}
