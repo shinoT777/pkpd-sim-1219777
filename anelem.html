@@ -1,0 +1,836 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="アネレムPK/PD"><meta name="theme-color" content="#0f172a"><link rel="manifest" href="./manifest-anelem.json"><title>アネレム PK/PD (JST)</title><style>*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}html{height:100%;overscroll-behavior:none}body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#0b1120;color:#f1f5f9;font-size:13px;padding-top:env(safe-area-inset-top)}body.pinned{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;display:flex;flex-direction:column;overflow:hidden}body.unpinned{position:static;height:auto;min-height:100dvh;display:block;overflow-y:auto}.top-area{flex-shrink:0;background:#0f172a}.scroll-area{background:#0f172a}body.pinned .scroll-area{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 8px calc(56px + env(safe-area-inset-bottom)) 8px}body.unpinned .scroll-area{overflow-y:visible;padding:8px 8px calc(56px + env(safe-area-inset-bottom)) 8px}body.np-open .scroll-area{padding-bottom:270px}body.kb-open .gwrap,body.kb-open .cwrap,body.kb-open .seekbox,body.kb-open .wakebar,body.kb-open .dash,body.kb-open .chart-pop,body.kb-open .guidebar{display:none !important}.kb-bar{display:none;justify-content:space-between;align-items:center;padding:8px 10px;background:#1e3a8a;border-bottom:2px solid #38bdf8;font-size:13px;font-weight:700}body.kb-open .kb-bar{display:flex}.top{display:flex;align-items:center;gap:5px;padding:6px 8px;background:#0f172a;border-bottom:1px solid #1e293b;overflow-x:auto;white-space:nowrap}select,input,button,textarea{font-size:13px;background:#1e293b;color:#f1f5f9;border:1px solid #334155;border-radius:8px;padding:6px 9px}input.num{text-align:center;font-weight:800;cursor:pointer;background:#0b1120;border:1.5px solid #475569;min-height:34px}input.num-act{border-color:#fb923c;box-shadow:0 0 0 2px rgba(251,146,60,0.45);background:#271a0c}button{background:#2563eb;border:1px solid #3b82f6;font-weight:700;cursor:pointer;touch-action:manipulation;min-height:34px}button.sub{background:#1e293b;border-color:#475569;color:#e2e8f0}button.ok{background:#059669;border-color:#10b981;color:#fff}button.act{background:#0284c7;border-color:#38bdf8;color:#fff}button.warn{background:#c2410c;border-color:#fb923c;color:#fff}button.live-btn{background:#dc2626;border-color:#f87171;color:#fff}button.danger{background:#991b1b;border-color:#ef4444;color:#fff}button.pin-on{background:#0f766e;border-color:#2dd4bf;color:#ccfbf1}.dash{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:5px;padding:5px 8px;background:#111c35;border-bottom:1px solid #1e293b;align-items:center}.dash-box{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:4px 7px;min-height:48px;display:flex;flex-direction:column;justify-content:center}.dash-lbl{font-size:10px;color:#94a3b8;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:3px}.dash-big{font-size:17px;font-weight:800;font-family:ui-monospace,monospace;line-height:1.15}.dash-sub{font-size:10px;color:#cbd5e1;font-weight:600;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill-live{background:#dc2626;color:#fff;font-size:9px;padding:1px 5px;border-radius:99px;font-weight:800}.pill-prev{background:#0284c7;color:#fff;font-size:9px;padding:1px 5px;border-radius:99px;font-weight:800}.guidebar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 8px;background:rgba(251,146,60,0.12);border-bottom:1px solid rgba(251,146,60,0.35);font-size:11px;color:#fed7aa;overflow-x:auto;white-space:nowrap}.gwrap{position:relative;width:100%;height:142px;background:#0b1120;touch-action:none;border-bottom:1px solid #1e293b}.cwrap{position:relative;width:100%;height:58px;background:#090e1a;touch-action:none;border-bottom:1px solid #1e293b}canvas{width:100%;height:100%;display:block}.chart-pop{display:none;background:#172554;border-bottom:2px solid #fb923c;padding:7px 8px;font-size:12px}.seekbox{background:#0f172a;padding:5px 8px;border-bottom:1px solid #1e293b;display:flex;flex-direction:column;gap:4px}.seekrow{display:flex;align-items:center;gap:5px;font-size:11.5px}.seekrow button{min-height:30px;padding:3px 8px;font-size:11.5px}.seekrow span.lbl{min-width:66px;color:#cbd5e1;font-weight:800;white-space:nowrap;font-size:11px}.zpreset-row{display:flex;align-items:center;gap:4px;overflow-x:auto;white-space:nowrap}.zpreset-row button{min-height:28px;padding:3px 8px;font-size:11px}input[type=range]{flex:1;accent-color:#fb923c;height:22px;padding:0;margin:0;background:transparent;border:none}.wakebar{display:flex;gap:10px;padding:4px 8px;background:#0f172a;border-bottom:2px solid #1e293b;font-size:11px;overflow-x:auto;white-space:nowrap;color:#e2e8f0}.sec-title{font-size:12px;font-weight:800;color:#94a3b8;margin:8px 0 5px 0;display:flex;justify-content:space-between;align-items:center}.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}.hero-actions button{min-height:44px;font-size:13px;border-radius:10px;padding:6px 8px;line-height:1.2}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.pbtn{display:flex;justify-content:space-between;align-items:stretch;border-radius:10px;background:rgba(251,146,60,0.13);border:1.5px solid rgba(251,146,60,0.45);border-left:5px solid #fb923c;overflow:hidden}.pbtn.off-card{background:rgba(239,68,68,0.14);border-color:rgba(239,68,68,0.5);border-left-color:#ef4444}.pbtn.tci-card{background:rgba(234,88,12,0.22);border-color:#fb923c;border-left-color:#facc15}.pbtn button.fire{flex:1;text-align:left;background:transparent;border:none;padding:8px 8px;font-weight:800;font-size:13px;line-height:1.25;color:#fed7aa;min-height:46px;border-radius:0}.pbtn.off-card button.fire{color:#fca5a5}.pbtn button.del{background:rgba(15,23,42,0.45);border:none;border-left:1px solid rgba(148,163,184,0.2);color:#94a3b8;padding:0 10px;font-size:15px;font-weight:700;border-radius:0}.pbtn-sub{display:block;font-size:11px;font-weight:600;color:#e2e8f0;margin-top:2px}.row{display:flex;gap:5px;align-items:center;margin-bottom:6px;flex-wrap:wrap}.card{background:#162036;border:1px solid #334155;border-radius:10px;padding:8px;margin-bottom:8px}.evwrap{margin-bottom:6px}.evitem{display:flex;justify-content:space-between;align-items:center;padding:8px 9px;border-radius:8px;background:rgba(251,146,60,0.11);border:1px solid rgba(251,146,60,0.38);border-left:5px solid #fb923c;font-size:12.5px;cursor:pointer;gap:6px}.evEdit{background:#172554;border:1.5px solid #fb923c;border-radius:0 0 8px 8px;padding:8px;margin-top:-2px}.tag{display:inline-block;padding:2px 6px;border-radius:4px;font-size:10.5px;font-weight:800;margin-right:4px}.tag-shot{background:rgba(255,255,255,0.16);color:#f8fafc}.tag-start{background:rgba(16,185,129,0.25);color:#6ee7b7;border:1px solid rgba(16,185,129,0.5)}.tag-chg{background:rgba(245,158,11,0.25);color:#fde047;border:1px solid rgba(245,158,11,0.5)}.tag-off{background:rgba(239,68,68,0.25);color:#fca5a5;border:1px solid rgba(239,68,68,0.5)}.cc-pill{display:inline-block;background:rgba(15,23,42,0.85);color:#f8fafc;padding:2px 6px;border-radius:5px;font-size:11px;font-weight:700;margin-left:4px;border:1px solid rgba(148,163,184,0.35)}.wt-box{background:#0f172a;border:1px solid #334155;border-radius:8px;padding:7px 8px;margin-bottom:6px;font-size:12px}.rm-box{background:rgba(251,146,60,0.1);border:1.5px solid rgba(251,146,60,0.5);border-radius:8px;padding:7px 8px;margin-bottom:6px;font-size:12px}.msg{color:#34d399;font-weight:700;font-size:11.5px}.drawer{display:none;background:#172554;padding:8px;border:1.5px solid #38bdf8;border-radius:10px;margin-bottom:10px}.drawer-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(56,189,248,0.4);font-size:13px}.qchip{font-size:12px;padding:5px 9px;background:#0f172a;border:1px solid #475569;border-radius:6px;min-height:32px}.np-wrap{display:none;position:fixed;left:0;right:0;bottom:0;z-index:999;background:#0f172a;border-top:2px solid #fb923c;box-shadow:0 -10px 28px rgba(0,0,0,0.8);padding:8px 10px calc(16px + env(safe-area-inset-bottom)) 10px}.np-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:12px;color:#cbd5e1;font-weight:800}.np-disp{display:flex;justify-content:space-between;align-items:baseline;background:#090e1a;border:1.5px solid #475569;border-radius:8px;padding:6px 10px;margin-bottom:6px;gap:6px;overflow:hidden}.np-val{font-size:22px;font-weight:800;color:#f8fafc;font-family:ui-monospace,monospace}.np-conv{font-size:12.5px;font-weight:700;color:#fdba74;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.np-adj{display:flex;gap:5px;margin-bottom:6px;overflow-x:auto}.np-adj button{flex:1;padding:6px 4px;font-size:12px;background:#1e293b;border-color:#475569;white-space:nowrap;min-height:34px}.np-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.np-grid button{padding:11px 0;font-size:18px;font-weight:800;background:#1e293b;border-color:#475569;border-radius:8px;min-height:44px}.np-grid button.np-fn{background:#334155;font-size:14px}.np-grid button.np-ok{background:#059669;border-color:#10b981;font-size:16px}</style></head><body id="bodyRoot" class="pinned"><div class="top-area"><div class="top"><button type="button" id="pinBtn" class="pin-on" onclick="togglePin()">📌固定</button><button type="button" id="cfgBtn" class="act" onclick="toggleCfg()">👤患者・LOC</button><button type="button" id="topLiveBtn" class="live-btn" onclick="onTopLiveBtn()">▶ JST開始</button><select id="caseSel" onchange="loadCase(this.value)" style="max-width:135px"></select><select id="durSel" onchange="setDur(this.value)"><option value="120">2h</option><option value="180" selected>3h</option><option value="240">4h</option><option value="300">5h</option><option value="360">6h</option><option value="480">8h</option><option value="600">10h</option><option value="720">12h</option><option value="960">16h</option><option value="1200">20h</option><option value="1440">24h</option></select></div><div class="kb-bar" id="kbBar"><span>⌨️ 文字入力中（グラフを一時退避）</span><button type="button" class="ok" onclick="finishTextKb()">✓ 入力完了</button></div><div class="dash"><div class="dash-box"><div class="dash-lbl"><span>JST時刻</span><span id="modePill" class="pill-prev">SIM</span></div><div id="dashClock" class="dash-big" style="color:#f8fafc">--:--:--</div><div id="dashElapsed" class="dash-sub">経過 0分</div></div><div class="dash-box"><div class="dash-lbl"><span>アネレム Ce</span><span id="dashTargetMini" style="color:#fb923c">目標 0.90</span></div><div id="dashCe" class="dash-big" style="color:#fb923c">0.00</div><div id="dashCp" class="dash-sub">Cp 0.00 μg/mL</div></div><div class="dash-box"><div class="dash-lbl"><span>推奨速度</span><span id="dashRateSt" style="color:#6ee7b7">OFF</span></div><div id="dashMgH" class="dash-big" style="color:#fde047">0 <span style="font-size:11px">mg/h</span></div><div id="dashMgKgH" class="dash-sub">0.00 mg/kg/h (cc/h同値)</div></div></div><div class="guidebar" id="guideBar"><span>📉 漸減推移: 投与を設定すると+15/+30/+60分の速度目安を表示</span></div><div class="gwrap" id="gwrap"><canvas id="cv"></canvas></div><div class="cwrap" id="cwrap"><canvas id="cvChart"></canvas></div><div class="chart-pop" id="chartPop"></div><div class="seekbox" id="seekbox"><div class="seekrow"><span id="seekLbl" class="lbl">🎯0分</span><button type="button" id="stepPrevBtn" class="sub" onclick="adjCursorByStep(-1)">-10s</button><input type="range" id="curSlider" min="0" max="10800" step="10" value="0" oninput="onSeekCursorSec(this.value)"><button type="button" id="stepNextBtn" class="sub" onclick="adjCursorByStep(1)">+10s</button><button type="button" id="backLiveBtn" class="live-btn" style="display:none" onclick="resumeLiveFollow()">🔴LIVE</button></div><div class="seekrow"><span id="zoomLbl" class="lbl">🔍幅:3h</span><button type="button" class="sub" onclick="zoom(1.45)">−</button><input type="range" id="zoomSlider" min="0" max="1000" step="5" value="0" oninput="onZoomSlide(this.value)"><button type="button" class="sub" onclick="zoom(0.68)">＋</button><button type="button" id="stepModeBtn" class="act" onclick="cycleStepMode()">⏱間隔:自動</button></div><div class="zpreset-row"><button type="button" id="zp_5" class="warn" onclick="setSpanPreset(5,true)">0-5m</button><button type="button" id="zp_10" class="warn" onclick="setSpanPreset(10,true)">0-10m</button><button type="button" id="zp_30" class="sub" onclick="setSpanPreset(30,false)">30m幅</button><button type="button" id="zp_60" class="sub" onclick="setSpanPreset(60,false)">1h幅</button><button type="button" id="zp_180" class="sub" onclick="setSpanPreset(180,false)">3h幅</button><button type="button" id="zp_360" class="sub" onclick="setSpanPreset(360,false)">6h幅</button><button type="button" id="zp_all" class="sub" onclick="resetZoom()">全体</button></div><div class="seekrow" id="panRow" style="display:none"><span id="panLbl" class="lbl">↔️表示</span><input type="range" id="panSlider" min="0" max="10800" step="30" value="0" oninput="onPanSlideSec(this.value)"></div></div><div class="wakebar" id="wakebar"></div></div><div class="scroll-area" id="scrollArea"><div class="drawer" id="cfgDrawer"><div class="drawer-head"><b>👤 患者情報・JST開始時刻・LOC詳細</b><button type="button" class="ok" onclick="toggleCfg()">✓ 閉じる</button></div><div class="row"><span>年齢</span><input type="text" id="ptAge" value="50" readonly inputmode="none" class="num" style="width:52px" onclick="openPad(this,'年齢(歳)','pt')"><span>身長cm</span><input type="text" id="ptHt" value="165" readonly inputmode="none" class="num" style="width:58px" onclick="openPad(this,'身長(cm)','pt')"><span>実体重kg</span><input type="text" id="ptWt" value="60" readonly inputmode="none" class="num" style="width:58px" onclick="openPad(this,'実体重(kg)','pt')"><select id="ptSex" onchange="recalc()"><option value="M">男性</option><option value="F">女性</option></select></div><div class="wt-box"><div id="wtSummary" style="margin-bottom:5px;line-height:1.4"></div><div class="row" style="margin-bottom:3px"><span>⚖️ 体重換算:</span><button type="button" id="wmBtn_tbw" class="act" onclick="setWtMode('tbw')">実体重</button><button type="button" id="wmBtn_ibw" class="sub" onclick="setWtMode('ibw')">標準体重</button><button type="button" id="wmBtn_abw" class="sub" onclick="setWtMode('abw')">補正体重</button></div><div style="font-size:11px;color:#94a3b8">💧 希釈固定: 50mg / 50mL（1 mg/cc ➔ mg/hr ＝ cc/hr） ／ Masuiモデル</div></div><div class="rm-box"><div class="row" style="margin-bottom:5px"><span style="color:#fdba74;font-weight:800">🕒 JSTリアルタイム同期:</span><span id="jstStartInfo" style="color:#6ee7b7;font-weight:800">未開始</span></div><div class="row" style="margin-bottom:5px"><button type="button" class="ok" onclick="startNowJst()">▶ 今(JST)から麻酔開始</button><button type="button" class="danger" onclick="stopResetLive()">⏹ 同期停止＋リセット</button></div><div class="row" style="margin-bottom:5px"><span>開始JSTを指定:</span><input type="text" id="stHour" value="9" readonly inputmode="none" class="num" style="width:44px" onclick="openPad(this,'開始JST (時 0-23)','hour')"><span>時</span><input type="text" id="stMin" value="0" readonly inputmode="none" class="num" style="width:44px" onclick="openPad(this,'開始JST (分 0-59)','min')"><span>分</span><button type="button" class="act" onclick="setStartFromJstInput()">🔄 このJSTから同期開始</button></div><div class="row" style="margin-bottom:5px;padding-top:5px;border-top:1px solid rgba(251,146,60,0.35)"><span style="color:#fdba74;font-weight:800">🟠 LOC(Ce):</span><input type="text" id="thRmLoc" value="0.6" readonly inputmode="none" class="num" style="width:54px" onclick="openPad(this,'アネレムLOC Ce(μg/mL)','loc')"><button type="button" id="rmM_13" class="sub" onclick="setRmMult(1.3)">×1.3</button><button type="button" id="rmM_15" class="act" onclick="setRmMult(1.5)">×1.5</button><button type="button" id="rmM_18" class="sub" onclick="setRmMult(1.8)">×1.8</button><button type="button" id="rmM_20" class="sub" onclick="setRmMult(2.0)">×2</button><span>×フリー</span><input type="text" id="thRmMult" value="1.5" readonly inputmode="none" class="num" style="width:48px" onclick="openPad(this,'LOC倍率(フリー入力)','mult')"><span id="rmTargetBadge" style="color:#fb923c;font-weight:800">実線目標=0.90</span></div><div class="row" style="margin-bottom:3px"><button type="button" class="warn" onclick="markLocAndTciNow()">📍 現在JSTでLOC記録＋TCI開始</button><button type="button" class="sub" onclick="setCursorCeAsLoc()">🎯 カーソルでLOC記録</button><button type="button" class="warn" onclick="applyRmTargetTciAtCursor()">⚡ カーソルでTCI開始</button><button type="button" class="sub" onclick="addRmTargetPreset()">+TCIパレット登録</button></div><div id="rmStatusMsg" class="msg" style="min-height:15px"></div></div><div class="row" style="padding-top:5px;border-top:1px solid rgba(255,255,255,0.15)"><span>プリセット名:</span><input id="newCaseName" placeholder="例: 2h 6→TCI" style="width:130px" onfocus="onTextFocus()" onblur="onTextBlur()"><button type="button" onclick="saveCaseInline()">現在の投与を保存</button><button type="button" class="sub" onclick="delCurrentCase()">選択中を削除</button></div><div class="row" style="padding-top:5px;border-top:1px solid rgba(255,255,255,0.15)"><span style="color:#6ee7b7;font-weight:700">💾 端末内に自動保存中</span><button type="button" class="sub" onclick="exportJson()">バックアップ出力</button><button type="button" class="sub" onclick="importJson()">復元</button><span id="statusMsg" class="msg"></span></div><textarea id="ioBox" rows="2" style="width:100%;font-size:11px;margin-top:3px" placeholder="バックアップコードの出力・貼り付け欄" onfocus="onTextFocus()" onblur="onTextBlur()"></textarea></div><div class="hero-actions"><button type="button" id="heroLocBtn" class="warn" onclick="markLocAndTciNow()">📍 今(JST)でLOC記録<br>＋目標TCI開始</button><button type="button" id="heroTciBtn" class="ok" onclick="fireTargetTciToInputTime()">⚡ 目標TCI(0.90)<br>を投入時刻へセット</button></div><div class="card"><div class="row" style="justify-content:space-between;margin-bottom:5px"><div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap"><b>⏱ 投入時刻:</b><input type="text" id="qTime" value="0" readonly inputmode="none" class="num" style="width:56px" onclick="openPad(this,'投入時刻(経過分)','time')"><span>分</span><span id="qTimeJstBadge" style="color:#6ee7b7;font-weight:800;font-size:12px"></span></div><select id="quickWtMode" onchange="setWtMode(this.value)" style="font-size:11.5px;padding:4px 6px"></select></div><div class="row" style="margin-bottom:0"><button type="button" class="live-btn" onclick="setQTimeNowJst()">🔴 今(JST)</button><button type="button" class="sub" onclick="setCursorT()">🎯カーソル</button><button type="button" class="sub" onclick="adjT(-1)">-1m</button><button type="button" class="sub" onclick="adjT(-1/6)">-10s</button><button type="button" class="sub" onclick="adjT(1/6)">+10s</button><button type="button" class="sub" onclick="adjT(1)">+1m</button><button type="button" class="sub" onclick="adjT(5)">+5m</button></div></div><div class="sec-title"><span>⚡ アネレム投与パレット（タップで即投入）</span><span id="activeWtBadge" style="color:#fdba74;font-weight:700"></span></div><div class="grid" id="qGrid"></div><div class="card" style="margin-top:8px"><div class="row" style="margin-bottom:5px"><select id="evDrug" onchange="updateManualPreview()" style="flex:1"><option value="remim_tci">🟠 TCI維持 Ce (μg/mL)</option><option value="remim_inf">🟠 持続 (mg/kg/h)</option><option value="remim_cc">🟠 持続 (mg/hr ＝ cc/hr)</option><option value="remim_bol">🟠 Shot (mg)</option></select><input type="text" id="evVal" value="0.9" readonly inputmode="none" class="num" style="width:66px" onclick="openPad(this,'投与量 / 速度','ev')"><button type="button" class="ok" onclick="addEvManual()">投入</button></div><div class="row" style="margin-bottom:0;justify-content:space-between"><span id="manCcPreview" class="cc-pill" style="display:none;margin-left:0"></span><div style="display:flex;gap:4px;margin-left:auto"><input id="qpName" placeholder="パレット名" style="width:108px" onfocus="onTextFocus()" onblur="onTextBlur()"><button type="button" class="sub" onclick="addQPreset()">+登録</button></div></div></div><div class="sec-title"><span>📋 投与履歴（タップで時刻・速度を編集）</span><button type="button" class="sub" onclick="clearEvs()" style="min-height:28px;font-size:11px;padding:2px 8px">全消去</button></div><div id="evList"></div></div><div class="np-wrap" id="npWrap"><div class="np-head"><span id="npTitle">数値入力</span><button type="button" class="sub" onclick="closePad(false)">×キャンセル</button></div><div class="np-disp"><span id="npVal" class="np-val">0</span><span id="npConv" class="np-conv"></span></div><div class="np-adj" id="npAdj"></div><div class="np-grid"><button type="button" onclick="npKey('7')">7</button><button type="button" onclick="npKey('8')">8</button><button type="button" onclick="npKey('9')">9</button><button type="button" class="np-fn" onclick="npKey('bs')">⌫</button><button type="button" onclick="npKey('4')">4</button><button type="button" onclick="npKey('5')">5</button><button type="button" onclick="npKey('6')">6</button><button type="button" class="np-fn" onclick="npKey('clr')">C</button><button type="button" onclick="npKey('1')">1</button><button type="button" onclick="npKey('2')">2</button><button type="button" onclick="npKey('3')">3</button><button type="button" class="np-fn" onclick="npKey('.')">.</button><button type="button" onclick="npKey('0')">0</button><button type="button" onclick="npKey('00')">00</button><button type="button" class="np-ok" style="grid-column:span 2" onclick="closePad(true)">✓ 決定</button></div></div><script>
+var initData={
+  pt:{age:50,wt:60,ht:165,sex:'M',wtMode:'tbw'},
+  th:{rmLoc:0.6,rmMult:1.5},
+  cases:{
+    '6mg/kg/h導入→TCI Ce維持 2h':[{t:0,d:'remim_inf',v:6},{t:2.5,d:'remim_tci',v:0.9},{t:105,d:'remim_tci',v:0}],
+    '12mg/kg/h導入→1.0mg/kg/h維持':[{t:0,d:'remim_inf',v:12},{t:1.5,d:'remim_inf',v:1.0},{t:105,d:'remim_inf',v:0}],
+    '白紙（リアルタイム導入用）':[{t:0,d:'remim_inf',v:6}]
+  },
+  qPresets:[
+    {n:'導入 6 mg/kg/h',d:'remim_inf',v:6},
+    {n:'導入 12 mg/kg/h',d:'remim_inf',v:12},
+    {n:'TCI Ce 0.9',d:'remim_tci',v:0.9},
+    {n:'TCI Ce 1.2',d:'remim_tci',v:1.2},
+    {n:'維持 1.0 mg/kg/h',d:'remim_inf',v:1.0},
+    {n:'維持 0.8 mg/kg/h',d:'remim_inf',v:0.8},
+    {n:'Shot 5 mg',d:'remim_bol',v:5},
+    {n:'アネレム OFF',d:'remim_tci',v:0}
+  ]
+};
+var pt=JSON.parse(JSON.stringify(initData.pt)),th=JSON.parse(JSON.stringify(initData.th)),cases=JSON.parse(JSON.stringify(initData.cases)),qPresets=JSON.parse(JSON.stringify(initData.qPresets));
+var dur=180,vStart=0,vEnd=180,curT=0,sim=null,editIdx=-1,isPinned=true,skipKb=false,stepMode=0;
+var startEpochMs=null,followLive=false,liveTimer=null;
+var stepModes=[0,10,30,60,300,900];
+var stepModeLabels={0:'自動',10:'10秒',30:'30秒',60:'1分',300:'5分',900:'15分'};
+var chartSel={open:false,mode:'add',evIdx:-1,srcIdx:-1,t:0,d:'remim_tci',v:0.9,nearIdxs:[]};
+var np={open:false,el:null,kind:'num',orig:'0',buf:'0',fresh:true};
+var firstKey=Object.keys(cases)[0];
+var evs=JSON.parse(JSON.stringify(cases[firstKey]||[]));
+var dLabels={remim_tci:'TCI維持 Ce',remim_inf:'持続(mg/kg/h)',remim_cc:'持続(mg/hr)',remim_bol:'Shot(mg)'};
+var dUnits={remim_tci:'μg/mL',remim_inf:'mg/kg/h',remim_cc:'mg/hr',remim_bol:'mg'};
+var dQuickVals={remim_tci:[1.5,1.2,1.0,0.9,0.7,0],remim_inf:[12,6,1.5,1.0,0.8,0],remim_cc:[120,80,60,40,0],remim_bol:[12,6,5,3]};
+
+function isCont(d){return d==='remim_tci'||d==='remim_inf'||d==='remim_cc'}
+function pad2(n){return(n<10?'0':'')+n}
+function getJstParts(ms){var d=new Date(ms+9*3600000);return{h:d.getUTCHours(),m:d.getUTCMinutes(),s:d.getUTCSeconds()}}
+function fmtJstFromMs(ms,withSec){var p=getJstParts(ms);return withSec?(pad2(p.h)+':'+pad2(p.m)+':'+pad2(p.s)):(pad2(p.h)+':'+pad2(p.m))}
+function fmtJstAtElapsed(tMin,withSec){if(!startEpochMs)return'';return fmtJstFromMs(startEpochMs+Math.round(tMin*60000),withSec)}
+function getNowElapsedMin(){if(!startEpochMs)return null;return Math.max(0,(Date.now()-startEpochMs)/60000)}
+function fmtMinSec(m){var tot=Math.round(Math.max(0,m)*60);var mm=Math.floor(tot/60),ss=tot-mm*60;return ss===0?(mm+'分'):(mm+'分'+pad2(ss)+'秒')}
+function fmtAxisElapsed(m,preferHour){var tot=Math.round(Math.max(0,m)*60);var mm=Math.floor(tot/60),ss=tot-mm*60;if(preferHour&&ss===0&&mm>=60&&(mm%60)===0)return Math.round(mm/60)+'h';return ss===0?(mm+'m'):(mm+':'+pad2(ss))}
+function fmtSpanLbl(sp){var rm=Math.round(sp);if(rm<60)return rm+'m';var hh=Math.floor(rm/60),mm=rm-hh*60;return mm===0?(hh+'h'):(hh+'h'+mm+'m')}
+function fmtStepLbl(s){return(s<60)?(s+'s'):(Math.round(s/60)+'m')}
+function getStepSecForTime(tMin,dir){if(stepMode>0)return stepMode;var s=Math.round(Math.max(0,tMin)*60);if(dir<0){if(s<=300)return 10;if(s<=600)return 30;return 60}if(s<300)return 10;if(s<600)return 30;return 60}
+function snapTimeByClockSec(sec){var s=Math.max(0,Math.min(dur*60,sec));var step=(stepMode>0)?stepMode:((s<=300)?10:((s<=600)?30:60));var snapped=Math.round(s/step)*step;return Math.min(dur,Math.round((snapped/60)*1000)/1000)}
+function snapTimeByTimeMin(tMin){return snapTimeByClockSec(tMin*60)}
+function addMinExact(curMin,dtMin){var sec=Math.max(0,Math.min(dur*60,Math.round(curMin*60+dtMin*60)));return Math.round((sec/60)*1000)/1000}
+function simIdx(t){if(!sim||!sim.t||!sim.t.length)return 0;return Math.min(sim.t.length-1,Math.max(0,Math.round(t*12)))}
+function simVal(arr,t){if(!arr||!arr.length)return 0;var pos=Math.max(0,Math.min(arr.length-1,t*12));var i0=Math.floor(pos),i1=Math.min(arr.length-1,i0+1),f=pos-i0;return arr[i0]+(arr[i1]-arr[i0])*f}
+function fmtNum(n){if(n===null||n===undefined||isNaN(n)||n<=0)return'0';var r10=Math.round(n*10),r100=Math.round(n*100);return(r100!==r10*10)?n.toFixed(2):n.toFixed(1)}
+
+function getWts(){var W=pt.wt||60,H=pt.ht||165,hm=H/100;var ibw=22*hm*hm;var abw=ibw+0.4*(W-ibw);var lbm=(pt.sex==='M')?(1.1*W-128*(W/H)*(W/H)):(1.07*W-148*(W/H)*(W/H));return{tbw:W,ibw:ibw,abw:abw,lbm:lbm}}
+function getCalcWt(){var w=getWts();if(pt.wtMode==='ibw')return w.ibw;if(pt.wtMode==='abw')return w.abw;return w.tbw}
+function getWtModeLabel(){var w=getWts();if(pt.wtMode==='ibw')return'標準体重 '+w.ibw.toFixed(1)+'kg';if(pt.wtMode==='abw')return'補正体重 '+w.abw.toFixed(1)+'kg';return'実体重 '+w.tbw.toFixed(1)+'kg'}
+function getRemimPK(){var W=pt.wt||60,H=pt.ht||165,A=pt.age||50,isF=(pt.sex==='F')?1:0;var ibw=45.4+0.89*(H-152.4)+4.5*(1-isF);var abw=ibw+0.4*(W-ibw);var r=Math.max(0.3,abw/67.3),r75=Math.pow(r,0.75);var V1=Math.max(1.5,3.57*r),V2=Math.max(4,11.3*r),V3=Math.max(10,(27.2+0.308*(A-54))*r);var CL=Math.max(0.3,(1.03+0.146*isF)*r75),Q2=Math.max(0.3,1.10*r75),Q3=Math.max(0.1,0.401*r75);var ke0=Math.max(0.1,0.220*Math.exp(-0.0085*(A-54)));return{V1:V1,k10:CL/V1,k12:Q2/V1,k13:Q3/V1,k21:Q2/V2,k31:Q3/V3,ke0:ke0}}
+function estRmTciInitMaintMgH(v){if(v<=0)return 0;var pk=getRemimPK();return(pk.k10+pk.k12*0.4+pk.k13*0.85)*pk.V1*v*60}
+function getSimRmInfoAt(t){if(!sim||!sim.t||!sim.t.length)return null;var idx=simIdx(t);return{mgh:simVal(sim.rmMgH,t),maintMgH:simVal(sim.rmMaintMgH,t),mgkgh:simVal(sim.rmMgKgH,t),tci:sim.rmTci[idx],state:sim.rmState[idx]}}
+function getRmTarget(){return Math.round((th.rmLoc*th.rmMult)*100)/100}
+
+function fmtConvPill(d,v,tOpt){
+  if(v<=0)return'0 mg/hr';
+  var cw=getCalcWt();
+  if(d==='remim_tci'){
+    var mh=estRmTciInitMaintMgH(v);
+    if(tOpt!==undefined&&sim){var rinf=getSimRmInfoAt(tOpt+3.0);if(rinf&&rinf.maintMgH>0)mh=rinf.maintMgH}
+    return'漸減 '+fmtNum(mh)+' mg/h ('+fmtNum(mh/cw)+'mg/kg/h)';
+  }
+  if(d==='remim_inf'){var mh2=v*cw;return fmtNum(mh2)+' mg/h (=cc/h)'}
+  if(d==='remim_cc'){return fmtNum(v/cw)+' mg/kg/h'}
+  return'';
+}
+function fmtChartContLabel(e){
+  var d=e.d,v=e.v;
+  if(d==='remim_tci'){
+    var mhT=estRmTciInitMaintMgH(v);
+    if(sim){var rinf=getSimRmInfoAt(e.t+3.0);if(rinf&&rinf.maintMgH>0)mhT=rinf.maintMgH}
+    return'TCI '+v+' ('+fmtNum(mhT)+'mg/h〜)';
+  }
+  var cw=getCalcWt();
+  if(d==='remim_inf')return v+'mg/kg/h ('+fmtNum(v*cw)+'mg/h)';
+  if(d==='remim_cc')return fmtNum(v)+'mg/h ('+fmtNum(v/cw)+'mg/kg/h)';
+  return String(v);
+}
+
+function resetViewportScroll(){if(!isPinned)return;try{window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(e){}}
+function onTextFocus(){if(skipKb)return;if(np.open)closePad(false);document.body.classList.add('kb-open')}
+function onTextBlur(){setTimeout(function(){var ae=document.activeElement;if(!ae||(ae.tagName!=='TEXTAREA'&&!(ae.tagName==='INPUT'&&!ae.readOnly))){document.body.classList.remove('kb-open');resetViewportScroll();setTimeout(resetViewportScroll,120);setTimeout(draw,80)}},140)}
+function finishTextKb(){if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.body.classList.remove('kb-open');resetViewportScroll();setTimeout(resetViewportScroll,120);setTimeout(draw,80)}
+function setupViewportFix(){if(window.visualViewport){window.visualViewport.addEventListener('resize',function(){if(isPinned&&window.visualViewport.height>=window.innerHeight*0.84){resetViewportScroll();setTimeout(resetViewportScroll,80)}})}}
+
+function getPadDrug(){if(np.kind==='ev'){var el=document.getElementById('evDrug');return el?el.value:''}if(np.kind==='cpv'){var el2=document.getElementById('cpD');return el2?el2.value:chartSel.d}if(np.kind==='edv'){var el3=document.getElementById('edD');return el3?el3.value:''}return''}
+function openPad(el,title,kind){if(!el)return;try{el.blur()}catch(e){}if(np.el)np.el.classList.remove('num-act');np.open=true;np.el=el;np.kind=kind||'num';np.orig=String(el.value||'0');np.buf=np.orig;np.fresh=true;el.classList.add('num-act');document.getElementById('npTitle').textContent=title||'数値入力';renderPadAdj();updatePadDisp();document.getElementById('npWrap').style.display='block';document.body.classList.add('np-open')}
+function openCpT(){openPad(document.getElementById('cpT'),'時刻(経過分)','time')}
+function openCpV(){openPad(document.getElementById('cpV'),'投与量 / 速度','cpv')}
+function openEdT(){openPad(document.getElementById('edT'),'時刻(経過分)','time')}
+function openEdV(){openPad(document.getElementById('edV'),'投与量 / 速度','edv')}
+function renderPadAdj(){
+  var box=document.getElementById('npAdj');if(!box)return;
+  var btns=[];
+  if(np.kind==='time')btns=[['-5分',-5],['-1分',-1],['-10秒',-1/6],['+10秒',1/6],['+1分',1],['+5分',5]];
+  else if(np.kind==='hour')btns=[['-1時',-1],['+1時',1]];
+  else if(np.kind==='min')btns=[['-10分',-10],['-5分',-5],['-1分',-1],['+1分',1],['+5分',5],['+10分',10]];
+  else if(np.kind==='loc'||np.kind==='mult')btns=[['-0.5',-0.5],['-0.1',-0.1],['-0.05',-0.05],['+0.05',0.05],['+0.1',0.1],['+0.5',0.5]];
+  else if(np.kind==='pt')btns=[['-10',-10],['-5',-5],['-1',-1],['+1',1],['+5',5],['+10',10]];
+  else btns=[['-10',-10],['-1',-1],['-0.1',-0.1],['+0.1',0.1],['+1',1],['+10',10]];
+  var h='';btns.forEach(function(b){h+='<button type="button" onclick="npStep('+b[1]+')">'+b[0]+'</button>'});box.innerHTML=h;
+}
+function updatePadDisp(){
+  var vEl=document.getElementById('npVal'),cEl=document.getElementById('npConv');if(!vEl||!cEl)return;
+  vEl.textContent=np.buf;var num=parseFloat(np.buf);if(isNaN(num))num=0;var txt='';
+  if(np.kind==='time'){var j=fmtJstAtElapsed(num,true);txt=fmtMinSec(num)+(j?(' (JST '+j+')'):'')}
+  else if(np.kind==='hour'){var mm=parseInt(document.getElementById('stMin').value,10)||0;txt='開始JST '+pad2(Math.min(23,Math.max(0,Math.round(num))))+':'+pad2(mm)}
+  else if(np.kind==='min'){var hh=parseInt(document.getElementById('stHour').value,10)||0;txt='開始JST '+pad2(hh)+':'+pad2(Math.min(59,Math.max(0,Math.round(num))))}
+  else if(np.kind==='loc'){txt='実線目標('+th.rmMult+'倍) = '+(num*th.rmMult).toFixed(2)+' μg/mL'}
+  else if(np.kind==='mult'){txt='実線目標('+num+'倍) = '+(th.rmLoc*num).toFixed(2)+' μg/mL'}
+  else if(np.kind==='pt'){var id=np.el?np.el.id:'';var W=(id==='ptWt')?num:pt.wt,H=(id==='ptHt')?num:pt.ht;var hm=(H||165)/100,ibw=22*hm*hm,abw=ibw+0.4*((W||60)-ibw);txt='IBW '+ibw.toFixed(1)+'kg / ABW '+abw.toFixed(1)+'kg'}
+  else if(np.kind==='ev'||np.kind==='cpv'||np.kind==='edv'){var dr=getPadDrug();var tOpt=(np.kind==='cpv')?chartSel.t:((np.kind==='edv'&&document.getElementById('edT'))?(parseFloat(document.getElementById('edT').value)||0):undefined);var pill=fmtConvPill(dr,num,tOpt);txt=pill?('= '+pill):(num+' '+(dUnits[dr]||''))}
+  cEl.textContent=txt;
+}
+function npKey(k){
+  if(k==='clr'){np.buf='0';np.fresh=true}
+  else if(k==='bs'){np.fresh=false;np.buf=(np.buf.length>1)?np.buf.slice(0,-1):'0'}
+  else if(k==='.'){if(np.kind==='hour'||np.kind==='min')return;if(np.fresh){np.buf='0.';np.fresh=false}else if(np.buf.indexOf('.')===-1){np.buf+='.'}}
+  else{if(np.fresh){np.buf=(k==='00')?'0':k;np.fresh=false}else{if(np.buf==='0')np.buf=(k==='00')?'0':k;else if(np.buf.length<9)np.buf+=k}}
+  updatePadDisp();
+}
+function npStep(delta){
+  var cur=parseFloat(np.buf);if(isNaN(cur))cur=0;var v=0;
+  if(np.kind==='time')v=addMinExact(cur,delta);
+  else if(np.kind==='hour')v=(Math.round(cur+delta)+24)%24;
+  else if(np.kind==='min')v=(Math.round(cur+delta)+60)%60;
+  else v=Math.max(0,Math.round((cur+delta)*1000)/1000);
+  np.buf=String(v);np.fresh=false;updatePadDisp();
+}
+function closePad(commit){
+  var target=np.el,kind=np.kind,val=parseFloat(np.buf);if(isNaN(val)||val<0)val=0;
+  if(target)target.classList.remove('num-act');
+  np.open=false;np.el=null;document.getElementById('npWrap').style.display='none';document.body.classList.remove('np-open');
+  if(!commit||!target)return;
+  if(kind==='hour')val=Math.min(23,Math.round(val));
+  else if(kind==='min')val=Math.min(59,Math.round(val));
+  else if(kind==='time')val=Math.min(dur,Math.round(val*1000)/1000);
+  else val=Math.round(val*1000)/1000;
+  target.value=String(val);
+  var id=target.id;
+  if(id==='ptAge'||id==='ptHt'||id==='ptWt'||id==='thRmLoc'||id==='thRmMult'){recalc()}
+  else if(id==='qTime'){followLive=false;curT=val;syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw()}
+  else if(id==='evVal'){updateManualPreview()}
+  else if(id==='cpT'){followLive=false;chartSel.t=val;curT=val;syncSliders();updateReadout();draw()}
+  else if(id==='cpV'){onChartValInput(val)}
+  else if(id==='edT'||id==='edV'){updateEditPreview()}
+}
+
+function togglePin(){
+  isPinned=!isPinned;var b=document.getElementById('bodyRoot'),btn=document.getElementById('pinBtn');
+  if(isPinned){b.classList.remove('unpinned');b.classList.add('pinned');btn.className='pin-on';btn.textContent='📌固定';resetViewportScroll()}
+  else{b.classList.remove('pinned');b.classList.add('unpinned');btn.className='sub';btn.textContent='🔓スクロール'}
+  draw();
+}
+function toggleCfg(){
+  if(np.open)closePad(false);
+  var el=document.getElementById('cfgDrawer'),btn=document.getElementById('cfgBtn'),sa=document.getElementById('scrollArea');
+  var open=(el.style.display!=='block');el.style.display=open?'block':'none';
+  if(btn)btn.className=open?'pin-on':'act';
+  if(open){if(sa)sa.scrollTop=0}else{finishTextKb()}
+  resetViewportScroll();setTimeout(draw,50);
+}
+
+function showRmMsg(txt){var el=document.getElementById('rmStatusMsg');if(el){el.textContent=txt;setTimeout(function(){if(el.textContent===txt)el.textContent=''},5000)}}
+function showMsg(txt){var el=document.getElementById('statusMsg');if(el){el.textContent=txt;setTimeout(function(){el.textContent=''},4500)}}
+
+function onTopLiveBtn(){
+  if(!startEpochMs){startNowJst()}
+  else if(!followLive){resumeLiveFollow()}
+  else{if(document.getElementById('cfgDrawer').style.display!=='block')toggleCfg()}
+}
+function startNowJst(){
+  startEpochMs=Date.now();followLive=true;curT=0;
+  var p=getJstParts(startEpochMs);
+  document.getElementById('stHour').value=String(p.h);
+  document.getElementById('stMin').value=String(p.m);
+  document.getElementById('qTime').value='0';
+  saveLocal();updateJstUI();tickLive(true);renderEvList();
+  showRmMsg('▶ '+fmtJstFromMs(startEpochMs,true)+' JST で開始しました');
+}
+function setStartFromJstInput(){
+  var hh=Math.max(0,Math.min(23,parseInt(document.getElementById('stHour').value,10)||0));
+  var mm=Math.max(0,Math.min(59,parseInt(document.getElementById('stMin').value,10)||0));
+  var now=Date.now(),jNow=new Date(now+9*3600000);
+  var cand=Date.UTC(jNow.getUTCFullYear(),jNow.getUTCMonth(),jNow.getUTCDate(),hh,mm,0)-9*3600000;
+  if(cand-now>12*3600000)cand-=24*3600000;
+  startEpochMs=cand;followLive=true;
+  var elap=getNowElapsedMin();
+  if(elap>dur){ensureDurFitsMin(elap+30);runPK()}
+  saveLocal();updateJstUI();tickLive(true);renderEvList();
+  showRmMsg('🔄 開始JST '+pad2(hh)+':'+pad2(mm)+' に同期しました');
+}
+function stopResetLive(){
+  startEpochMs=null;followLive=false;saveLocal();updateJstUI();syncSliders();updateReadout();renderEvList();draw();
+  showRmMsg('⏹ リアルタイム同期を停止しました');
+}
+function resumeLiveFollow(){
+  if(!startEpochMs){startNowJst();return}
+  followLive=true;tickLive(true);
+}
+function updateJstUI(){
+  var inf=document.getElementById('jstStartInfo'),tb=document.getElementById('topLiveBtn'),hl=document.getElementById('heroLocBtn');
+  if(startEpochMs){
+    var sTxt=fmtJstFromMs(startEpochMs,true);
+    if(inf)inf.textContent='開始 '+sTxt+' JST';
+    if(tb){tb.textContent=followLive?'🔴 LIVE中':'🔴 LIVEへ';tb.className='live-btn'}
+    if(hl)hl.innerHTML='📍 今(JST)でLOC記録<br>＋目標TCI開始';
+  }else{
+    if(inf)inf.textContent='未開始（シミュレーション中）';
+    if(tb){tb.textContent='▶ JST開始';tb.className='ok'}
+    if(hl)hl.innerHTML='📍 カーソルでLOC記録<br>＋目標TCI開始';
+  }
+}
+function tickLive(forceDraw){
+  var now=Date.now();
+  var elap=getNowElapsedMin();
+  if(startEpochMs&&elap!==null){
+    if(elap>dur&&dur<1440){ensureDurFitsMin(elap+30);runPK()}
+    if(followLive){
+      curT=Math.min(dur,Math.round(elap*60)/60);
+      document.getElementById('qTime').value=String(snapTimeByClockSec(curT*60));
+      if(curT>vEnd){var sp=vEnd-vStart;vEnd=Math.min(dur,curT+sp*0.2);vStart=Math.max(0,vEnd-sp)}
+    }
+  }
+  updateReadout();syncSliders();
+  if(forceDraw||startEpochMs)draw();
+}
+
+function setQTimeNowJst(){
+  if(!startEpochMs){startNowJst();return}
+  var elap=getNowElapsedMin();
+  var snapped=snapTimeByClockSec(elap*60);
+  document.getElementById('qTime').value=String(snapped);
+  curT=snapped;followLive=true;syncSliders();updateReadout();draw();
+}
+function markLocAndTciNow(){
+  if(!sim||!sim.rmCe)return;
+  var t=(startEpochMs)?snapTimeByClockSec(getNowElapsedMin()*60):snapTimeByTimeMin(curT);
+  var ceVal=Math.max(0.05,Math.round(simVal(sim.rmCe,t)*100)/100);
+  document.getElementById('thRmLoc').value=String(ceVal);
+  th.rmLoc=ceVal;
+  var tgt=getRmTarget();
+  curT=t;document.getElementById('qTime').value=String(t);
+  upsertOrAddEv(t,'remim_tci',tgt);
+  var j=fmtJstAtElapsed(t,true);
+  showRmMsg('📍 '+(j?(j+' / '):'')+fmtMinSec(t)+' Ce='+ceVal.toFixed(2)+' → 目標TCI '+tgt.toFixed(2)+'開始');
+}
+function setCursorCeAsLoc(){
+  if(!sim||!sim.rmCe)return;
+  var ceVal=Math.max(0.05,Math.round(simVal(sim.rmCe,curT)*100)/100);
+  document.getElementById('thRmLoc').value=String(ceVal);
+  recalc();
+  showRmMsg('🎯 '+fmtMinSec(curT)+' の Ce '+ceVal.toFixed(2)+' をLOCに記録（目標='+getRmTarget().toFixed(2)+'）');
+}
+function applyRmTargetTciAtCursor(){
+  var tgt=getRmTarget(),t=Math.max(0,Math.min(dur,Math.round(curT*1000)/1000));
+  document.getElementById('qTime').value=String(t);
+  upsertOrAddEv(t,'remim_tci',tgt);
+  showRmMsg('⚡ '+fmtMinSec(t)+' から TCI Ce '+tgt.toFixed(2)+' を開始');
+}
+function fireTargetTciToInputTime(){
+  var t=getEffectiveInputTime(),tgt=getRmTarget();
+  upsertOrAddEv(t,'remim_tci',tgt);
+}
+function addRmTargetPreset(){
+  var tgt=getRmTarget(),n='TCI Ce '+tgt;
+  qPresets.push({n:n,d:'remim_tci',v:tgt});saveLocal();renderQGrid();
+  showRmMsg('パレットに「'+n+'」を追加しました');
+}
+function setRmMult(m){document.getElementById('thRmMult').value=String(m);recalc()}
+function getEffectiveInputTime(){
+  if(startEpochMs&&followLive)return snapTimeByClockSec(getNowElapsedMin()*60);
+  return Math.max(0,Math.min(dur,parseFloat(document.getElementById('qTime').value)||0));
+}
+
+function cycleStepMode(){
+  var ni=(stepModes.indexOf(stepMode)+1)%stepModes.length;stepMode=stepModes[ni];
+  if(!followLive){curT=snapTimeByTimeMin(curT);document.getElementById('qTime').value=String(curT)}
+  syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw();
+}
+function spanFromZoomSlider(val){var maxS=Math.max(2,dur);var ratio=1-(parseFloat(val)||0)/1000;return Math.max(2,Math.min(maxS,2*Math.pow(maxS/2,ratio)))}
+function zoomSliderFromSpan(sp){var maxS=Math.max(2,dur);if(maxS<=2)return 1000;var r=Math.log(Math.max(2,Math.min(maxS,sp))/2)/Math.log(maxS/2);return Math.max(0,Math.min(1000,Math.round((1-r)*1000)))}
+function applySpanCentered(targetSpan){var sp=Math.max(2,Math.min(dur,targetSpan));var c=(curT>=vStart&&curT<=vEnd)?curT:((vStart+vEnd)/2);vStart=Math.max(0,c-sp/2);vEnd=Math.min(dur,vStart+sp);vStart=Math.max(0,vEnd-sp);syncSliders();draw()}
+function onZoomSlide(val){applySpanCentered(spanFromZoomSlider(val))}
+function setSpanPreset(targetSpan,fromZero){
+  if(fromZero){vStart=0;vEnd=Math.min(dur,targetSpan);if(!followLive&&curT>vEnd){curT=snapTimeByTimeMin(Math.min(targetSpan*0.5,vEnd));document.getElementById('qTime').value=String(curT)}syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw()}
+  else{applySpanCentered(targetSpan)}
+}
+function zoom(f){applySpanCentered((vEnd-vStart)*f)}
+function resetZoom(){vStart=0;vEnd=dur;syncSliders();draw()}
+function adjCursorByStep(dir){
+  followLive=false;
+  var stepSec=getStepSecForTime(curT,dir);var curSec=Math.round(curT*60);
+  var tot=Math.max(0,Math.min(dur*60,curSec+dir*stepSec));
+  var snapStep=(stepMode>0)?stepMode:((tot<=300)?10:((tot<=600)?30:60));
+  tot=Math.round(tot/snapStep)*snapStep;
+  curT=Math.min(dur,Math.round((tot/60)*1000)/1000);
+  if(curT<vStart){var sp=vEnd-vStart;vStart=Math.max(0,curT);vEnd=Math.min(dur,vStart+sp)}
+  else if(curT>vEnd){var sp2=vEnd-vStart;vEnd=Math.min(dur,curT);vStart=Math.max(0,vEnd-sp2)}
+  document.getElementById('qTime').value=String(curT);
+  syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw();
+}
+
+function updateWtUI(){
+  var w=getWts(),pk=getRemimPK();
+  var sm=document.getElementById('wtSummary');
+  if(sm)sm.innerHTML='<b>算出体重:</b> 実体重(TBW) <b>'+w.tbw.toFixed(1)+'kg</b> ／ 標準(IBW) <b>'+w.ibw.toFixed(1)+'kg</b> ／ 補正(ABW) <b>'+w.abw.toFixed(1)+'kg</b> <span style="color:#94a3b8">(Masui V1='+pk.V1.toFixed(2)+'L)</span>';
+  ['tbw','ibw','abw'].forEach(function(m){var b=document.getElementById('wmBtn_'+m);if(b)b.className=(pt.wtMode===m)?'act':'sub'});
+  var qm=document.getElementById('quickWtMode');
+  if(qm){qm.innerHTML='<option value="tbw">実体重('+w.tbw.toFixed(1)+'kg)</option><option value="ibw">標準('+w.ibw.toFixed(1)+'kg)</option><option value="abw">補正('+w.abw.toFixed(1)+'kg)</option>';qm.value=pt.wtMode}
+  var ab=document.getElementById('activeWtBadge');if(ab)ab.textContent='[換算: '+getWtModeLabel()+']';
+  var tgt=getRmTarget();
+  var lb=document.getElementById('rmTargetBadge');if(lb)lb.textContent='実線目標('+th.rmMult+'×LOC)='+tgt.toFixed(2);
+  var dt=document.getElementById('dashTargetMini');if(dt)dt.textContent='目標 '+tgt.toFixed(2);
+  var hb=document.getElementById('heroTciBtn');if(hb)hb.innerHTML='⚡ 目標TCI('+tgt.toFixed(2)+')<br>を投入時刻へセット';
+  [[1.3,'rmM_13'],[1.5,'rmM_15'],[1.8,'rmM_18'],[2.0,'rmM_20']].forEach(function(pair){var b=document.getElementById(pair[1]);if(b)b.className=(Math.abs(th.rmMult-pair[0])<0.005)?'act':'sub'});
+  updateJstUI();
+}
+function setWtMode(m){pt.wtMode=m;recalc()}
+
+function loadLocal(){
+  try{
+    var s=localStorage.getItem('anelem_only_v1');
+    if(s){
+      var d=JSON.parse(s);
+      if(d&&typeof d==='object'){
+        if(d.cases&&Object.keys(d.cases).length>0)cases=d.cases;
+        if(Array.isArray(d.qPresets)&&d.qPresets.length>0)qPresets=d.qPresets.filter(function(p){return p&&dLabels[p.d]});
+        if(d.pt){pt.age=Number(d.pt.age)||50;pt.wt=Number(d.pt.wt)||60;pt.ht=Number(d.pt.ht)||165;pt.sex=(d.pt.sex==='F')?'F':'M';pt.wtMode=(d.pt.wtMode==='ibw'||d.pt.wtMode==='abw')?d.pt.wtMode:'tbw'}
+        if(d.th){th.rmLoc=Number(d.th.rmLoc)||0.6;th.rmMult=Number(d.th.rmMult)||1.5}
+        if(d.startEpochMs&&Date.now()-d.startEpochMs<24*3600000){startEpochMs=d.startEpochMs;followLive=true}
+      }
+    }
+  }catch(e){}
+}
+function saveLocal(){try{localStorage.setItem('anelem_only_v1',JSON.stringify({pt:pt,th:th,cases:cases,qPresets:qPresets,startEpochMs:startEpochMs}))}catch(e){}}
+function ensureDurFitsMin(m){
+  if(m<=dur)return;
+  var opts=[120,180,240,300,360,480,600,720,960,1200,1440];
+  for(var i=0;i<opts.length;i++){if(opts[i]>=m){dur=opts[i];break}}
+  if(m>1440)dur=1440;
+  var ds=document.getElementById('durSel');if(ds)ds.value=String(dur);
+  if(vEnd<dur&&vStart===0)vEnd=dur;
+}
+function ensureDurFitsEvs(){var maxT=0;evs.forEach(function(e){if(e.t>maxT)maxT=e.t});ensureDurFitsMin(maxT)}
+
+function renderCases(){var s=document.getElementById('caseSel'),cur=s.value;s.innerHTML='';Object.keys(cases).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=k;s.appendChild(o)});if(cases[cur])s.value=cur}
+function loadCase(k){if(cases[k]){evs=JSON.parse(JSON.stringify(cases[k])).filter(function(e){return e&&dLabels[e.d]});editIdx=-1;closeChartPop();ensureDurFitsEvs();recalc()}}
+function saveCaseInline(){var inp=document.getElementById('newCaseName');var n=(inp.value||'').trim()||('カスタム '+(Object.keys(cases).length+1));cases[n]=JSON.parse(JSON.stringify(evs));inp.value='';finishTextKb();saveLocal();renderCases();document.getElementById('caseSel').value=n;showMsg('「'+n+'」を保存しました')}
+function delCurrentCase(){var s=document.getElementById('caseSel').value;if(Object.keys(cases).length<=1)return;delete cases[s];saveLocal();renderCases();loadCase(Object.keys(cases)[0]);showMsg('削除しました')}
+
+function renderQGrid(){
+  var g=document.getElementById('qGrid');g.innerHTML='';
+  qPresets.forEach(function(p,i){
+    var b=document.createElement('div');
+    var cls='pbtn';if(isCont(p.d)&&p.v===0)cls+=' off-card';else if(p.d==='remim_tci')cls+=' tci-card';
+    b.className=cls;
+    var pill=fmtConvPill(p.d,p.v);
+    var sub=isCont(p.d)?(p.v===0?'投与停止 (0 mg/h)':(pill||'')):('ボーラス '+p.v+' mg');
+    b.innerHTML='<button type="button" class="fire" onclick="fireQP('+i+')">'+p.n+'<span class="pbtn-sub">'+sub+'</span></button><button type="button" class="del" onclick="delQP('+i+')">×</button>';
+    g.appendChild(b);
+  });
+}
+function upsertOrAddEv(t,d,v){
+  editIdx=-1;
+  if(isCont(d)){
+    for(var i=0;i<evs.length;i++){
+      if(Math.abs(evs[i].t-t)<0.008&&isCont(evs[i].d)){evs[i].d=d;evs[i].v=v;evs.sort(function(a,b){return a.t-b.t});recalc();return}
+    }
+  }
+  evs.push({t:t,d:d,v:v});evs.sort(function(a,b){return a.t-b.t});recalc();
+}
+function fireQP(i){var t=getEffectiveInputTime();var p=qPresets[i];upsertOrAddEv(t,p.d,p.v)}
+function delQP(i){qPresets.splice(i,1);saveLocal();renderQGrid()}
+function addQPreset(){
+  var n=document.getElementById('qpName').value.trim(),d=document.getElementById('evDrug').value,v=parseFloat(document.getElementById('evVal').value)||0;
+  if(!n){if(isCont(d)&&v===0)n='アネレム OFF';else if(d==='remim_tci')n='TCI Ce '+v;else n=dLabels[d]+' '+v}
+  qPresets.push({n:n,d:d,v:v});finishTextKb();saveLocal();document.getElementById('qpName').value='';renderQGrid();
+}
+function updateManualPreview(){
+  var d=document.getElementById('evDrug').value,v=parseFloat(document.getElementById('evVal').value)||0;
+  var pill=fmtConvPill(d,v),el=document.getElementById('manCcPreview');if(!el)return;
+  if(pill){el.style.display='inline-block';el.textContent='= '+pill}else{el.style.display='none'}
+}
+function adjT(d){followLive=false;var el=document.getElementById('qTime');var nt=addMinExact(parseFloat(el.value)||0,d);el.value=String(nt);curT=nt;syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw()}
+function setCursorT(){followLive=false;document.getElementById('qTime').value=String(Math.round(curT*1000)/1000);updateReadout()}
+function onSeekCursorSec(secVal){followLive=false;curT=snapTimeByClockSec(parseFloat(secVal)||0);document.getElementById('qTime').value=String(curT);syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw()}
+function onPanSlideSec(secVal){var span=vEnd-vStart;vStart=Math.max(0,Math.min(dur-span,(parseFloat(secVal)||0)/60));vEnd=vStart+span;syncSliders();draw()}
+
+function syncSliders(){
+  var span=vEnd-vStart;
+  var cs=document.getElementById('curSlider');
+  if(cs){cs.min=Math.round(vStart*60);cs.max=Math.round(vEnd*60);cs.step=(stepMode>0)?stepMode:10;if(curT<vStart)curT=vStart;if(curT>vEnd)curT=vEnd;cs.value=Math.round(curT*60)}
+  var sl=document.getElementById('seekLbl');
+  if(sl){var j=fmtJstAtElapsed(curT,span<=10.5);sl.textContent=j?('🎯'+j):('🎯'+fmtMinSec(curT))}
+  var bl=document.getElementById('backLiveBtn');if(bl)bl.style.display=(startEpochMs&&!followLive)?'inline-block':'none';
+  var spb=document.getElementById('stepPrevBtn'),snb=document.getElementById('stepNextBtn');
+  if(spb)spb.textContent='-'+fmtStepLbl(getStepSecForTime(curT,-1));
+  if(snb)snb.textContent='+'+fmtStepLbl(getStepSecForTime(curT,1));
+  var zs=document.getElementById('zoomSlider'),zl=document.getElementById('zoomLbl');
+  if(zs)zs.value=String(zoomSliderFromSpan(span));
+  if(zl)zl.textContent='🔍幅:'+fmtSpanLbl(span);
+  var smb=document.getElementById('stepModeBtn');
+  if(smb){smb.textContent='⏱間隔:'+stepModeLabels[stepMode];smb.className=(stepMode===0)?'act':'warn'}
+  [[5,'zp_5',true],[10,'zp_10',true],[30,'zp_30',false],[60,'zp_60',false],[180,'zp_180',false],[360,'zp_360',false]].forEach(function(it){
+    var b=document.getElementById(it[1]);if(!b)return;
+    var isOn=it[2]?(vStart<0.05&&Math.abs(vEnd-Math.min(dur,it[0]))<0.25):(Math.abs(span-Math.min(dur,it[0]))<Math.max(0.5,it[0]*0.04)&&span<dur-0.2);
+    b.className=isOn?'act':(it[2]?'warn':'sub');
+  });
+  var ba=document.getElementById('zp_all');if(ba)ba.className=(span>=dur-0.2)?'act':'sub';
+  var pr=document.getElementById('panRow'),ps=document.getElementById('panSlider'),pl=document.getElementById('panLbl');
+  if(span<dur-0.1){pr.style.display='flex';ps.min=0;ps.max=Math.max(1,Math.round((dur-span)*60));ps.step=(span<=10.5)?30:((span<=120)?60:300);ps.value=Math.round(vStart*60);pl.textContent='↔️'+fmtAxisElapsed(vStart,dur>=240)+'〜'+fmtAxisElapsed(vEnd,dur>=240)}
+  else{pr.style.display='none'}
+}
+
+function addEvManual(){var t=getEffectiveInputTime(),d=document.getElementById('evDrug').value,v=parseFloat(document.getElementById('evVal').value)||0;upsertOrAddEv(t,d,v)}
+function clearEvs(){evs=[];editIdx=-1;closeChartPop();recalc()}
+function delEv(i,ev){if(ev)ev.stopPropagation();editIdx=-1;closeChartPop();evs.splice(i,1);recalc()}
+function toggleEditEv(i){editIdx=(editIdx===i)?-1:i;renderEvList()}
+function adjEditT(dt){var el=document.getElementById('edT');if(el)el.value=String(addMinExact(parseFloat(el.value)||0,dt))}
+function updateEditPreview(){var dEl=document.getElementById('edD'),vEl=document.getElementById('edV'),pEl=document.getElementById('edCcPrev');if(!dEl||!vEl||!pEl)return;var tEl=document.getElementById('edT');var pill=fmtConvPill(dEl.value,parseFloat(vEl.value)||0,tEl?(parseFloat(tEl.value)||0):undefined);pEl.textContent=pill?('(= '+pill+')'):''}
+function saveEditEv(i){var nt=Math.max(0,Math.min(dur,parseFloat(document.getElementById('edT').value)||0));var nd=document.getElementById('edD').value;var nv=Math.max(0,parseFloat(document.getElementById('edV').value)||0);evs[i]={t:nt,d:nd,v:nv};evs.sort(function(a,b){return a.t-b.t});editIdx=-1;recalc()}
+
+function closeChartPop(){chartSel.open=false;var el=document.getElementById('chartPop');if(el)el.style.display='none';draw()}
+function selectChartEvByIdx(idx){
+  if(idx<0||!evs[idx])return;var e=evs[idx];var tol=Math.min(12,Math.max(0.2,(vEnd-vStart)*0.045));
+  var near=[];evs.forEach(function(ev,i){if(Math.abs(ev.t-e.t)<=tol)near.push(i)});
+  followLive=false;chartSel={open:true,mode:'edit',evIdx:idx,srcIdx:-1,t:e.t,d:e.d,v:e.v,nearIdxs:near};
+  curT=e.t;document.getElementById('qTime').value=String(Math.round(curT*1000)/1000);
+  syncSliders();updateReadout();renderChartPop();draw();
+}
+function openChartTap(tapTime){
+  followLive=false;var rt=snapTimeByTimeMin(tapTime);curT=rt;document.getElementById('qTime').value=String(rt);
+  var sp=vEnd-vStart,tol=Math.min(12,Math.max(0.2,sp*0.045));
+  var hitIdx=-1,bestDist=9999,near=[];
+  for(var i=0;i<evs.length;i++){var dist=Math.abs(evs[i].t-tapTime);if(dist<=tol){near.push(i);if(dist<bestDist){bestDist=dist;hitIdx=i}}}
+  var activeSrcIdx=-1;
+  if(hitIdx===-1){for(var j=0;j<evs.length;j++){if(isCont(evs[j].d)&&evs[j].t<=tapTime){activeSrcIdx=(evs[j].v>0)?j:-1}}}
+  if(hitIdx!==-1){
+    var nearSameT=[];evs.forEach(function(ev,idx){if(Math.abs(ev.t-evs[hitIdx].t)<=tol)nearSameT.push(idx)});
+    chartSel={open:true,mode:'edit',evIdx:hitIdx,srcIdx:-1,t:evs[hitIdx].t,d:evs[hitIdx].d,v:evs[hitIdx].v,nearIdxs:nearSameT};
+  }else if(activeSrcIdx!==-1){
+    var se=evs[activeSrcIdx];chartSel={open:true,mode:'add',evIdx:-1,srcIdx:activeSrcIdx,t:rt,d:se.d,v:se.v,nearIdxs:near};
+  }else{
+    chartSel={open:true,mode:'add',evIdx:-1,srcIdx:-1,t:rt,d:'remim_tci',v:getRmTarget(),nearIdxs:near};
+  }
+  document.getElementById('evDrug').value=chartSel.d;document.getElementById('evVal').value=String(chartSel.v);
+  updateManualPreview();renderChartPop();syncSliders();updateReadout();draw();
+}
+function switchChartEditSrc(){if(chartSel.srcIdx>=0&&evs[chartSel.srcIdx])selectChartEvByIdx(chartSel.srcIdx)}
+function switchChartToAddNow(){chartSel.mode='add';chartSel.evIdx=-1;chartSel.t=Math.round(curT*1000)/1000;renderChartPop();draw()}
+function adjChartT(dt){var el=document.getElementById('cpT');if(!el)return;var nt=addMinExact(parseFloat(el.value)||0,dt);el.value=String(nt);chartSel.t=nt;curT=nt;syncSliders();updateReadout();renderChartPop();draw()}
+function onChartDrugChg(nd){chartSel.d=nd;chartSel.v=(nd==='remim_tci')?getRmTarget():(dQuickVals[nd][0]);renderChartPop()}
+function onChartValInput(nv){chartSel.v=parseFloat(nv)||0;var ccEl=document.getElementById('cpCc');if(ccEl){var pill=fmtConvPill(chartSel.d,chartSel.v,chartSel.t);ccEl.textContent=pill?('= '+pill):''}}
+function applyChartQuickVal(v){chartSel.v=v;var vEl=document.getElementById('cpV');if(vEl)vEl.value=String(v);onChartValInput(v);commitChartPop()}
+function commitChartPop(){
+  var nt=Math.max(0,Math.min(dur,parseFloat(document.getElementById('cpT').value)||0));
+  var nd=document.getElementById('cpD').value;
+  var nv=Math.max(0,parseFloat(document.getElementById('cpV').value)||0);
+  if(chartSel.mode==='edit'&&chartSel.evIdx>=0&&evs[chartSel.evIdx]){evs[chartSel.evIdx]={t:nt,d:nd,v:nv};evs.sort(function(a,b){return a.t-b.t});closeChartPop();recalc()}
+  else{upsertOrAddEv(nt,nd,nv);closeChartPop()}
+}
+function delChartPopEv(){if(chartSel.mode==='edit'&&chartSel.evIdx>=0){evs.splice(chartSel.evIdx,1);closeChartPop();recalc()}}
+
+function renderChartPop(){
+  var box=document.getElementById('chartPop');if(!box||!chartSel.open){if(box)box.style.display='none';return}
+  box.style.display='block';
+  var keys=['remim_tci','remim_inf','remim_cc','remim_bol'];
+  var dOpts='';keys.forEach(function(k){dOpts+='<option value="'+k+'"'+(k===chartSel.d?' selected':'')+'>'+dLabels[k]+'</option>'});
+  var pill=fmtConvPill(chartSel.d,chartSel.v,chartSel.t);var ccTxt=pill?('= '+pill):'';
+  var qChips='';
+  if(chartSel.d==='remim_tci'){var tVal=getRmTarget();qChips+='<button type="button" class="qchip" style="border-color:#fb923c;color:#fdba74" onclick="applyChartQuickVal('+tVal+')">⚡'+th.rmMult+'×LOC('+tVal+')</button>'}
+  (dQuickVals[chartSel.d]||[]).forEach(function(qv){var lbl=(qv===0&&isCont(chartSel.d))?'OFF(0)':(qv+dUnits[chartSel.d]);qChips+='<button type="button" class="qchip" onclick="applyChartQuickVal('+qv+')">⚡'+lbl+'</button>'});
+  var modeBadge=(chartSel.mode==='edit')?'<span class="tag tag-chg">✏️ 編集</span>':'<span class="tag tag-start">➕ 追加 / 速度変更</span>';
+  var extraBtn='';
+  if(chartSel.mode==='add'&&chartSel.srcIdx>=0&&evs[chartSel.srcIdx])extraBtn='<button type="button" class="warn" onclick="switchChartEditSrc()">✏️ 開始元を編集</button>';
+  else if(chartSel.mode==='edit')extraBtn='<button type="button" class="sub" onclick="switchChartToAddNow()">➕ 新規追加</button>';
+  var actBtns=(chartSel.mode==='edit')?'<button type="button" class="ok" onclick="commitChartPop()">✓ 保存</button><button type="button" class="danger" onclick="delChartPopEv()">削除</button>':'<button type="button" class="ok" onclick="commitChartPop()">＋ 投入</button>';
+  var jTxt=fmtJstAtElapsed(chartSel.t,true);
+  box.innerHTML='<div class="row" style="justify-content:space-between;margin-bottom:4px"><div>'+modeBadge+' '+(jTxt?('<b style="color:#6ee7b7">'+jTxt+'</b> '):'')+'</div><div style="display:flex;gap:4px">'+extraBtn+'<button type="button" class="sub" onclick="closeChartPop()">×閉じる</button></div></div><div class="row"><input type="text" id="cpT" readonly inputmode="none" class="num" value="'+chartSel.t+'" style="width:52px" onclick="openCpT()"><span>分</span><button type="button" class="sub" onclick="adjChartT(-1)">-1m</button><button type="button" class="sub" onclick="adjChartT(-1/6)">-10s</button><button type="button" class="sub" onclick="adjChartT(1/6)">+10s</button><button type="button" class="sub" onclick="adjChartT(1)">+1m</button></div><div class="row"><select id="cpD" onchange="onChartDrugChg(this.value)">'+dOpts+'</select><input type="text" id="cpV" readonly inputmode="none" class="num" value="'+chartSel.v+'" style="width:58px" onclick="openCpV()"><span id="cpCc" style="color:#fdba74;font-weight:700">'+ccTxt+'</span>'+actBtns+'</div><div class="row" style="margin-bottom:0">'+qChips+'</div>';
+}
+
+function renderEvList(){
+  var box=document.getElementById('evList');box.innerHTML='';
+  var prev={v:0,d:'remim_inf'},optKeys=['remim_tci','remim_inf','remim_cc','remim_bol'];
+  evs.forEach(function(e,i){
+    var wrap=document.createElement('div');wrap.className='evwrap';
+    var d=document.createElement('div');d.className='evitem';d.onclick=function(){toggleEditEv(i)};
+    var html='';
+    if(isCont(e.d)){
+      var pv=prev.v,pd=prev.d;prev={v:e.v,d:e.d};
+      var curPill=fmtConvPill(e.d,e.v,e.t);
+      var ccBadge=(e.v>0&&curPill)?('<span class="cc-pill">'+curPill+'</span>'):'<span class="cc-pill">0 mg/hr</span>';
+      if(pv===0&&e.v>0)html='<span class="tag tag-start">開始</span><b style="color:#fdba74">'+dLabels[e.d]+'</b> '+e.v+dUnits[e.d]+ccBadge;
+      else if(e.v===0)html='<span class="tag tag-off">終了</span><b>アネレム OFF</b>'+ccBadge;
+      else html='<span class="tag tag-chg">変更</span><b style="color:#fdba74">'+dLabels[e.d]+'</b> '+pv+dUnits[pd]+' → <b>'+e.v+dUnits[e.d]+'</b>'+ccBadge;
+    }else{
+      html='<span class="tag tag-shot">Shot</span><b style="color:#fdba74">ボーラス</b> <b>'+e.v+' mg</b>';
+    }
+    var j=fmtJstAtElapsed(e.t,true);
+    var tHead=j?('<b style="color:#6ee7b7">'+j+'</b> <span style="color:#94a3b8;font-size:11px">('+fmtMinSec(e.t)+')</span>'):('<b>'+fmtMinSec(e.t)+'</b>');
+    d.innerHTML='<span style="line-height:1.35">'+tHead+'<br>'+html+'</span><button type="button" class="sub" style="padding:4px 8px;min-height:30px;font-size:11.5px" onclick="delEv('+i+',event)">削除</button>';
+    wrap.appendChild(d);
+    if(editIdx===i){
+      var ed=document.createElement('div');ed.className='evEdit';
+      var opts='';optKeys.forEach(function(k){opts+='<option value="'+k+'"'+(k===e.d?' selected':'')+'>'+dLabels[k]+'</option>'});
+      var initPill=fmtConvPill(e.d,e.v,e.t);
+      ed.innerHTML='<div class="row"><span>時刻:</span><input type="text" id="edT" readonly inputmode="none" class="num" value="'+e.t+'" style="width:54px" onclick="openEdT()"><span>分</span><button type="button" class="sub" onclick="adjEditT(-1)">-1m</button><button type="button" class="sub" onclick="adjEditT(-0.5)">-30s</button><button type="button" class="sub" onclick="adjEditT(-1/6)">-10s</button><button type="button" class="sub" onclick="adjEditT(1/6)">+10s</button><button type="button" class="sub" onclick="adjEditT(0.5)">+30s</button><button type="button" class="sub" onclick="adjEditT(1)">+1m</button></div><div class="row" style="margin-bottom:0"><select id="edD" onchange="updateEditPreview()">'+opts+'</select><input type="text" id="edV" readonly inputmode="none" class="num" value="'+e.v+'" style="width:60px" onclick="openEdV()"><span id="edCcPrev" style="color:#fdba74;font-weight:700">'+(initPill?('(= '+initPill+')'):'')+'</span><button type="button" class="ok" onclick="saveEditEv('+i+')">✓ 更新</button><button type="button" class="sub" onclick="toggleEditEv(-1)">閉じる</button></div>';
+      wrap.appendChild(ed);
+    }
+    box.appendChild(wrap);
+  });
+}
+
+function setDur(v){dur=parseInt(v,10);vStart=0;vEnd=dur;if(curT>dur)curT=dur;syncSliders();recalc()}
+function recalc(){
+  pt.age=parseFloat(document.getElementById('ptAge').value)||50;
+  pt.wt=parseFloat(document.getElementById('ptWt').value)||60;
+  pt.ht=parseFloat(document.getElementById('ptHt').value)||165;
+  pt.sex=document.getElementById('ptSex').value;
+  th.rmLoc=parseFloat(document.getElementById('thRmLoc').value)||0.6;
+  th.rmMult=parseFloat(document.getElementById('thRmMult').value)||1.5;
+  updateWtUI();runPK();updateManualPreview();renderQGrid();saveLocal();syncSliders();renderEvList();if(chartSel.open)renderChartPop();draw();
+}
+
+function runPK(){
+  var cW=getCalcWt(),pkRm=getRemimPK();
+  var dt=1/60,steps=Math.round(dur*60),recC=0;
+  var out={t:[],rmCp:[],rmCe:[],rmMgH:[],rmMaintMgH:[],rmMgKgH:[],rmTci:[],rmState:[]};
+  var sRm={a1:0,a2:0,a3:0,ce:0},rmTciTarget=null,rmInf=0,eIdx=0;
+  for(var i=0;i<=steps;i++){
+    var t=i*dt;
+    while(eIdx<evs.length&&evs[eIdx].t<=t+1e-5){
+      var e=evs[eIdx++];
+      if(e.d==='remim_tci'){rmInf=0;rmTciTarget=(e.v>0)?e.v:null}
+      else if(e.d==='remim_inf'){rmTciTarget=null;rmInf=(e.v*cW)/60}
+      else if(e.d==='remim_cc'){rmTciTarget=null;rmInf=e.v/60}
+      else if(e.d==='remim_bol'){sRm.a1+=e.v}
+    }
+    var rateRm=rmInf,maintRateRm=rmInf,rmSt=(rmInf>0)?'manual':'off';
+    if(rmTciTarget!==null){
+      var curRmCp=sRm.a1/pkRm.V1;
+      var targetRmA1=rmTciTarget*pkRm.V1;
+      var steadyRm=Math.max(0,(pkRm.k10+pkRm.k12+pkRm.k13)*targetRmA1-pkRm.k21*sRm.a2-pkRm.k31*sRm.a3);
+      maintRateRm+=steadyRm;
+      var desRmCp=Math.max(0,rmTciTarget+(rmTciTarget-sRm.ce)*1.5);
+      if(sRm.ce>rmTciTarget+0.025||curRmCp>desRmCp+0.025){rmSt='pause'}
+      else{
+        var netOutRm=(pkRm.k10+pkRm.k12+pkRm.k13)*sRm.a1-pkRm.k21*sRm.a2-pkRm.k31*sRm.a3;
+        rateRm+=Math.max(0,Math.min(30,((desRmCp-curRmCp)*pkRm.V1)/dt+netOutRm));
+        rmSt='maint';
+      }
+    }
+    if(recC===0){
+      var rmCp=sRm.a1/pkRm.V1;
+      var dispRmMgH=(rmSt==='pause')?0:(maintRateRm*60);
+      var dispRmMaintMgH=maintRateRm*60;
+      out.t.push(t);out.rmCp.push(rmCp);out.rmCe.push(sRm.ce);
+      out.rmMgH.push(dispRmMgH);out.rmMaintMgH.push(dispRmMaintMgH);
+      out.rmMgKgH.push(dispRmMaintMgH/cW);out.rmTci.push(rmTciTarget||0);out.rmState.push(rmSt);
+    }
+    recC++;if(recC>=5)recC=0;
+    var cp=sRm.a1/pkRm.V1;
+    var da1=rateRm-(pkRm.k10+pkRm.k12+pkRm.k13)*sRm.a1+pkRm.k21*sRm.a2+pkRm.k31*sRm.a3;
+    var da2=pkRm.k12*sRm.a1-pkRm.k21*sRm.a2;
+    var da3=pkRm.k13*sRm.a1-pkRm.k31*sRm.a3;
+    sRm.a1=Math.max(0,sRm.a1+da1*dt);sRm.a2=Math.max(0,sRm.a2+da2*dt);sRm.a3=Math.max(0,sRm.a3+da3*dt);
+    cp=sRm.a1/pkRm.V1;sRm.ce=Math.max(0,sRm.ce+pkRm.ke0*(cp-sRm.ce)*dt);
+  }
+  sim=out;updateReadout();updateWake();
+}
+
+function updateReadout(){
+  if(!sim)return;
+  var idx=simIdx(curT);
+  var ce=simVal(sim.rmCe,curT),cp=simVal(sim.rmCp,curT);
+  var mgh=simVal(sim.rmMgH,curT),maint=simVal(sim.rmMaintMgH,curT),mk=simVal(sim.rmMgKgH,curT),st=sim.rmState[idx];
+  var pill=document.getElementById('modePill'),clk=document.getElementById('dashClock'),elp=document.getElementById('dashElapsed');
+  if(startEpochMs){
+    if(followLive){
+      pill.textContent='LIVE';pill.className='pill-live';
+      clk.textContent=fmtJstFromMs(Date.now(),true);
+      elp.textContent='経過 +'+fmtMinSec(getNowElapsedMin());
+    }else{
+      pill.textContent='確認中';pill.className='pill-prev';
+      clk.textContent=fmtJstAtElapsed(curT,true);
+      elp.textContent='経過 +'+fmtMinSec(curT);
+    }
+  }else{
+    pill.textContent='SIM';pill.className='pill-prev';
+    clk.textContent=fmtJstFromMs(Date.now(),true);
+    elp.textContent='カーソル '+fmtMinSec(curT);
+  }
+  document.getElementById('dashCe').textContent=ce.toFixed(2);
+  document.getElementById('dashCp').textContent='Cp '+cp.toFixed(2)+' μg/mL';
+  var rSt=document.getElementById('dashRateSt'),rMg=document.getElementById('dashMgH'),rMk=document.getElementById('dashMgKgH');
+  if(st==='pause'){
+    rSt.textContent='一時休止';rSt.style.color='#f87171';
+    rMg.innerHTML='0 <span style="font-size:11px">mg/h</span>';
+    rMk.textContent='再開目安 '+fmtNum(maint)+' mg/h';
+  }else if(maint>0){
+    rSt.textContent=(st==='maint'?'TCI維持':'手動持続');rSt.style.color='#6ee7b7';
+    rMg.innerHTML=fmtNum(maint)+' <span style="font-size:11px">mg/h</span>';
+    rMk.textContent=fmtNum(mk)+' mg/kg/h (='+fmtNum(maint)+'cc/h)';
+  }else{
+    rSt.textContent='OFF';rSt.style.color='#94a3b8';
+    rMg.innerHTML='0 <span style="font-size:11px">mg/h</span>';
+    rMk.textContent='0.0 mg/kg/h';
+  }
+  var qt=parseFloat(document.getElementById('qTime').value)||0;
+  var qjb=document.getElementById('qTimeJstBadge');
+  if(qjb){var qj=fmtJstAtElapsed(qt,true);qjb.textContent=qj?('JST '+qj):''}
+  var gb=document.getElementById('guideBar');
+  if(gb){
+    var steps=[];
+    [0,15,30,60].forEach(function(dt){
+      var t2=curT+dt;if(t2<=dur){
+        var si=getSimRmInfoAt(t2+(dt===0?0:0.5));
+        if(si&&(si.maintMgH>0||si.tci>0)){
+          var tLbl=startEpochMs?fmtJstAtElapsed(t2,false):(Math.round(t2)+'m');
+          steps.push((dt===0?'今':('+'+dt+'m'))+'('+tLbl+'): <b>'+fmtNum(si.maintMgH)+'mg/h</b>');
+        }
+      }
+    });
+    gb.innerHTML=steps.length>0?('<span>📉 速度推移: '+steps.join(' ➔ ')+'</span>'):'<span>📉 速度推移: 持続投与中・TCI設定時に+15/+30/+60分の速度目安を表示</span>';
+  }
+}
+
+function findWakeMin(arr,thr){
+  var pk=0,pkIdx=0;for(var i=0;i<arr.length;i++){if(arr[i]>pk){pk=arr[i];pkIdx=i}}
+  if(pk<thr)return null;
+  for(var j=arr.length-1;j>=pkIdx;j--){if(arr[j]>=thr)return(j===arr.length-1)?-1:sim.t[j+1]}
+  return null;
+}
+function updateWake(){
+  var w=document.getElementById('wakebar');
+  var wm=findWakeMin(sim.rmCe,th.rmLoc);
+  var wTxt='常時LOC以下';
+  if(wm===-1)wTxt='表示時間内に未到達';
+  else if(wm!==null){var j=fmtJstAtElapsed(wm,false);wTxt=(j?('<b>'+j+'</b> ('+wm.toFixed(1)+'分)'):('<b>'+wm.toFixed(1)+'分</b>'))}
+  w.innerHTML='<span>🟠 覚醒予測 (Ce &lt; LOC '+th.rmLoc.toFixed(2)+'): '+wTxt+'</span><span style="color:#fdba74">実線目標 ('+th.rmMult+'×LOC): <b>'+getRmTarget().toFixed(2)+' μg/mL</b></span>';
+}
+
+function draw(){drawConc();drawChart()}
+function drawTimeGrid(ctx,padL,gW,padT,gH,H,showLabels){
+  var span=vEnd-vStart,majSec=1800,minSec=0,preferH=false;
+  if(span<=2.6){majSec=30;minSec=10}
+  else if(span<=5.5){majSec=60;minSec=10}
+  else if(span<=10.5){majSec=60;minSec=30}
+  else if(span<=30.5){majSec=300;minSec=60}
+  else if(span<=70){majSec=600;minSec=0}
+  else if(span<=150){majSec=900;minSec=0}
+  else if(span<=250){majSec=1800;minSec=0}
+  else if(span<=500){majSec=3600;minSec=0;preferH=true}
+  else if(span<=900){majSec=7200;minSec=0;preferH=true}
+  else if(span<=1250){majSec=10800;minSec=0;preferH=true}
+  else{majSec=14400;minSec=0;preferH=true}
+  if(minSec>0){
+    ctx.strokeStyle='rgba(30,41,59,0.55)';ctx.lineWidth=1;ctx.setLineDash([2,2]);
+    var sMin=Math.ceil((vStart*60)/minSec)*minSec,eMin=Math.floor(vEnd*60);
+    for(var ms=sMin;ms<=eMin;ms+=minSec){var pxm=padL+gW*(((ms/60)-vStart)/span);ctx.beginPath();ctx.moveTo(pxm,padT);ctx.lineTo(pxm,padT+gH);ctx.stroke()}
+    ctx.setLineDash([]);
+  }
+  ctx.strokeStyle='#1e293b';ctx.lineWidth=1;ctx.fillStyle='#94a3b8';ctx.font='9.5px sans-serif';
+  var sMaj=Math.ceil((vStart*60)/majSec)*majSec,eMaj=Math.floor(vEnd*60);
+  for(var ts=sMaj;ts<=eMaj;ts+=majSec){
+    var tm=ts/60,px=padL+gW*((tm-vStart)/span);
+    ctx.beginPath();ctx.moveTo(px,padT);ctx.lineTo(px,padT+gH);ctx.stroke();
+    if(showLabels){
+      if(startEpochMs){
+        ctx.fillStyle='#6ee7b7';ctx.fillText(fmtJstAtElapsed(tm,span<=3),px-12,H-11);
+        ctx.fillStyle='#94a3b8';ctx.font='8.5px sans-serif';ctx.fillText(fmtAxisElapsed(tm,preferH),px-8,H-2);
+        ctx.font='9.5px sans-serif';
+      }else{
+        ctx.fillStyle='#94a3b8';ctx.fillText(fmtAxisElapsed(tm,preferH),px-9,H-4);
+      }
+    }
+  }
+}
+function drawLiveLine(ctx,padL,gW,padT,gH){
+  var elap=getNowElapsedMin();if(elap===null)return;
+  if(elap>=vStart&&elap<=vEnd){
+    var sx=padL+gW*((elap-vStart)/(vEnd-vStart));
+    ctx.strokeStyle='#34d399';ctx.lineWidth=1.8;ctx.setLineDash([]);
+    ctx.beginPath();ctx.moveTo(sx,padT);ctx.lineTo(sx,padT+gH);ctx.stroke();
+  }
+}
+function drawConc(){
+  var cv=document.getElementById('cv'),wrap=document.getElementById('gwrap');if(!sim||!cv)return;
+  var dpr=window.devicePixelRatio||1,W=wrap.clientWidth||window.innerWidth||360,H=wrap.clientHeight||142;
+  cv.width=W*dpr;cv.height=H*dpr;var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  var padL=44,padR=10,padT=8,padB=startEpochMs?22:16,gW=W-padL-padR,gH=H-padT-padB;
+  var yMax=2.0,span=vEnd-vStart;
+  var iS=Math.max(0,Math.floor(vStart*12)),iE=Math.min(sim.t.length-1,Math.ceil(vEnd*12));
+  var yStride=Math.max(1,Math.floor((iE-iS)/500));
+  for(var i=iS;i<=iE;i+=yStride){yMax=Math.max(yMax,sim.rmCe[i]*1.18,sim.rmCp[i]*1.12)}
+  var rmTgt=getRmTarget();if(rmTgt*1.25>yMax)yMax=rmTgt*1.25;
+  yMax=Math.min(10,Math.ceil(yMax*2)/2);
+  var yStep=(yMax<=3)?0.5:((yMax<=6)?1:2);
+  ctx.strokeStyle='#1e293b';ctx.fillStyle='#94a3b8';ctx.font='10px sans-serif';
+  for(var y=0;y<=yMax+1e-6;y+=yStep){
+    var py=padT+gH*(1-y/yMax);ctx.beginPath();ctx.moveTo(padL,py);ctx.lineTo(W-padR,py);ctx.stroke();
+    ctx.fillText(y.toFixed(yStep<1?1:0),6,py+3);
+  }
+  drawTimeGrid(ctx,padL,gW,padT,gH,H,true);
+  drawThr(ctx,th.rmLoc,'rgba(253,186,116,0.55)',padL,W-padR,padT,gH,yMax,'LOC '+th.rmLoc.toFixed(2),false);
+  drawThr(ctx,rmTgt,'rgba(251,146,60,0.98)',padL,W-padR,padT,gH,yMax,th.rmMult+'×LOC ('+rmTgt.toFixed(2)+')',true);
+  drawCurve(ctx,sim.t,sim.rmCp,'rgba(251,146,60,0.58)',1.5,true,padL,gW,padT,gH,yMax);
+  drawCurve(ctx,sim.t,sim.rmCe,'#fb923c',2.8,false,padL,gW,padT,gH,yMax);
+  drawLiveLine(ctx,padL,gW,padT,gH);
+  if(curT>=vStart&&curT<=vEnd){
+    var cx=padL+gW*((curT-vStart)/span);
+    ctx.strokeStyle='#f8fafc';ctx.lineWidth=1.3;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(cx,padT);ctx.lineTo(cx,padT+gH);ctx.stroke();ctx.setLineDash([]);
+    var cy=padT+gH*(1-Math.min(yMax,simVal(sim.rmCe,curT))/yMax);
+    ctx.fillStyle='#fb923c';ctx.beginPath();ctx.arc(cx,cy,4,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  }
+}
+function drawChart(){
+  var cv=document.getElementById('cvChart'),wrap=document.getElementById('cwrap');if(!cv)return;
+  var dpr=window.devicePixelRatio||1,W=wrap.clientWidth||window.innerWidth||360,H=wrap.clientHeight||58;
+  cv.width=W*dpr;cv.height=H*dpr;var ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,W,H);
+  var padL=44,padR=10,padT=4,padB=6,gW=W-padL-padR,gH=H-padT-padB,span=vEnd-vStart;
+  drawTimeGrid(ctx,padL,gW,padT,gH,H,false);
+  ctx.fillStyle='#fb923c';ctx.font='bold 10px sans-serif';ctx.fillText('投与',6,padT+gH*0.6);
+  var yLine=padT+gH*0.72;
+  var cEvs=[];evs.forEach(function(e,origIdx){if(isCont(e.d))cEvs.push({e:e,idx:origIdx})});
+  for(var i=0;i<cEvs.length;i++){
+    var e=cEvs[i].e,origIdx=cEvs[i].idx,t1=e.t,t2=(i+1<cEvs.length)?cEvs[i+1].e.t:dur;
+    var isSel=(chartSel.open&&chartSel.mode==='edit'&&chartSel.evIdx===origIdx);
+    if(e.v>0&&t2>=vStart&&t1<=vEnd){
+      var dt1=Math.max(vStart,t1),dt2=Math.min(vEnd,t2);
+      var x1=padL+gW*((dt1-vStart)/span),x2=padL+gW*((dt2-vStart)/span);
+      ctx.strokeStyle=isSel?'#fff':'#fb923c';ctx.lineWidth=isSel?4.5:3.2;
+      ctx.beginPath();ctx.moveTo(x1,yLine);ctx.lineTo(x2,yLine);ctx.stroke();
+      ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(x1,yLine-6);ctx.lineTo(x1,yLine+6);ctx.stroke();
+      if(t1>=vStart&&t1<=vEnd){
+        var txt=fmtChartContLabel(e);ctx.font='bold 10px sans-serif';var tw=ctx.measureText(txt).width;
+        var tx=Math.max(padL+2,Math.min(x1+3,W-padR-tw-6));
+        ctx.fillStyle=isSel?'#0284c7':'rgba(9,14,26,0.94)';ctx.fillRect(tx,yLine-19,tw+6,14);
+        ctx.fillStyle=isSel?'#fff':'#fdba74';ctx.fillText(txt,tx+3,yLine-8.5);
+      }
+    }else if(e.v===0&&t1>=vStart&&t1<=vEnd&&i>0&&cEvs[i-1].e.v>0){
+      var xOff=padL+gW*((t1-vStart)/span);
+      ctx.strokeStyle='#f87171';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(xOff,yLine-7);ctx.lineTo(xOff,yLine+7);ctx.stroke();
+      ctx.fillStyle='#f87171';ctx.font='bold 9.5px sans-serif';ctx.fillText('OFF',xOff+3,yLine-2);
+    }
+  }
+  evs.forEach(function(e,origIdx){
+    if(!isCont(e.d)&&e.t>=vStart&&e.t<=vEnd){
+      var sx=padL+gW*((e.t-vStart)/span);
+      var isSel=(chartSel.open&&chartSel.mode==='edit'&&chartSel.evIdx===origIdx);
+      ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(sx,padT+12,isSel?4:3,0,Math.PI*2);ctx.fill();
+      var stxt='Shot '+e.v+'mg';ctx.font='bold 9.5px sans-serif';var stw=ctx.measureText(stxt).width;
+      var bx=Math.max(padL+2,Math.min(sx-stw/2-3,W-padR-stw-6));
+      ctx.fillStyle=isSel?'#0284c7':'rgba(30,41,59,0.95)';ctx.fillRect(bx,padT+1,stw+6,13);
+      ctx.fillStyle='#fef08a';ctx.fillText(stxt,bx+3,padT+10.5);
+    }
+  });
+  drawLiveLine(ctx,padL,gW,padT,gH);
+  if(curT>=vStart&&curT<=vEnd){
+    var cx=padL+gW*((curT-vStart)/span);
+    ctx.strokeStyle='#f8fafc';ctx.lineWidth=1.2;ctx.setLineDash([3,3]);
+    ctx.beginPath();ctx.moveTo(cx,padT);ctx.lineTo(cx,padT+gH);ctx.stroke();ctx.setLineDash([]);
+    var rmCur=getSimRmInfoAt(curT);
+    if(rmCur&&(rmCur.tci>0||rmCur.maintMgH>0)){
+      var bTxt=(rmCur.state==='pause')?('⏸0mg/h→'+fmtNum(rmCur.maintMgH)):('🎯'+fmtNum(rmCur.maintMgH)+'mg/h');
+      ctx.font='bold 10px sans-serif';var btw=ctx.measureText(bTxt).width;
+      var cbx=Math.max(padL+2,Math.min(cx-btw/2-4,W-padR-btw-8));
+      ctx.fillStyle='rgba(23,37,84,0.96)';ctx.fillRect(cbx,padT+1,btw+8,14);
+      ctx.strokeStyle='#fb923c';ctx.lineWidth=1.3;ctx.strokeRect(cbx,padT+1,btw+8,14);
+      ctx.fillStyle='#fde047';ctx.fillText(bTxt,cbx+4,padT+11.5);
+    }
+  }
+}
+function drawThr(ctx,val,col,x1,x2,padT,gH,yMax,lbl,isSolid){
+  if(val<=0||val>yMax)return;var py=padT+gH*(1-val/yMax);
+  ctx.strokeStyle=col;ctx.lineWidth=isSolid?2:1.2;
+  if(isSolid)ctx.setLineDash([]);else ctx.setLineDash([4,4]);
+  ctx.beginPath();ctx.moveTo(x1,py);ctx.lineTo(x2,py);ctx.stroke();ctx.setLineDash([]);
+  if(lbl){ctx.font='bold 10px sans-serif';var tw=ctx.measureText(lbl).width;ctx.fillStyle='rgba(11,17,32,0.88)';ctx.fillRect(x2-tw-6,py-12,tw+6,12);ctx.fillStyle=col;ctx.fillText(lbl,x2-tw-3,py-2.5)}
+}
+function drawCurve(ctx,tArr,yArr,col,lw,dash,padL,gW,padT,gH,yMax){
+  ctx.strokeStyle=col;ctx.lineWidth=lw;if(dash)ctx.setLineDash([4,3]);else ctx.setLineDash([]);
+  ctx.beginPath();var started=false,span=vEnd-vStart;
+  var iS=Math.max(0,Math.floor(vStart*12)),iE=Math.min(tArr.length-1,Math.ceil(vEnd*12));
+  var stride=Math.max(1,Math.floor((iE-iS)/400));
+  for(var i=iS;i<=iE;i+=stride){
+    var x=padL+gW*((tArr[i]-vStart)/span),y=padT+gH*(1-Math.min(yMax,yArr[i])/yMax);
+    if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y);
+  }
+  if(iE>=iS)ctx.lineTo(padL+gW*((tArr[iE]-vStart)/span),padT+gH*(1-Math.min(yMax,yArr[iE])/yMax));
+  ctx.stroke();ctx.setLineDash([]);
+}
+
+function bindCanvasTouch(wrap,isChart){
+  var pDist=0,pSpan=0,pMid=0,downX=0,downY=0,moved=false;
+  function calcPos(clientX){var r=wrap.getBoundingClientRect(),padL=44,padR=10,gW=r.width-padL-padR;var ratio=Math.max(0,Math.min(1,(clientX-r.left-padL)/gW));return{t:(clientX-r.left<padL)?curT:(vStart+ratio*(vEnd-vStart)),inLabel:(clientX-r.left<padL)}}
+  wrap.addEventListener('pointerdown',function(e){downX=e.clientX;downY=e.clientY;moved=false;var p=calcPos(e.clientX);if(!p.inLabel){followLive=false;curT=snapTimeByTimeMin(p.t);document.getElementById('qTime').value=String(curT);syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw()}});
+  wrap.addEventListener('pointermove',function(e){if(e.buttons>0){if(Math.hypot(e.clientX-downX,e.clientY-downY)>8)moved=true;var p=calcPos(e.clientX);if(!p.inLabel){followLive=false;curT=snapTimeByTimeMin(p.t);document.getElementById('qTime').value=String(curT);syncSliders();updateReadout();if(chartSel.open)renderChartPop();draw()}}});
+  wrap.addEventListener('pointerup',function(e){if(isChart&&!moved){var p=calcPos(e.clientX);openChartTap(p.inLabel?curT:p.t)}});
+  wrap.addEventListener('touchstart',function(e){if(e.touches.length===2){moved=true;pDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pSpan=vEnd-vStart;var r=wrap.getBoundingClientRect(),midX=(e.touches[0].clientX+e.touches[1].clientX)/2;pMid=vStart+((midX-r.left-44)/(r.width-54))*pSpan}},{passive:true});
+  wrap.addEventListener('touchmove',function(e){if(e.touches.length===2&&pDist>10){moved=true;var d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);var span=Math.max(2,Math.min(dur,pSpan*(pDist/d)));vStart=Math.max(0,pMid-span/2);vEnd=Math.min(dur,vStart+span);vStart=Math.max(0,vEnd-span);syncSliders();draw()}},{passive:true});
+}
+
+function copyBox(box){skipKb=true;try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(box.value)}catch(e){}try{box.focus();box.select();box.setSelectionRange(0,999999);document.execCommand('copy');box.blur()}catch(e){}setTimeout(function(){skipKb=false},100)}
+function exportJson(){var box=document.getElementById('ioBox');box.value=JSON.stringify({pt:pt,th:th,cases:cases,qPresets:qPresets});copyBox(box);showMsg('コピーしました')}
+function importJson(){var box=document.getElementById('ioBox');try{var d=JSON.parse(box.value.trim());if(d.cases)cases=d.cases;if(d.qPresets)qPresets=d.qPresets;if(d.pt)pt=d.pt;if(d.th)th=d.th;saveLocal();init();showMsg('復元しました')}catch(e){showMsg('形式エラー')}}
+
+function init(){
+  loadLocal();
+  document.getElementById('ptAge').value=pt.age;document.getElementById('ptWt').value=pt.wt;
+  document.getElementById('ptHt').value=pt.ht;document.getElementById('ptSex').value=pt.sex;
+  document.getElementById('thRmLoc').value=th.rmLoc;document.getElementById('thRmMult').value=th.rmMult;
+  var pNow=getJstParts(startEpochMs||Date.now());
+  document.getElementById('stHour').value=String(pNow.h);document.getElementById('stMin').value=String(pNow.m);
+  var fk=Object.keys(cases)[0];evs=JSON.parse(JSON.stringify(cases[fk]||[])).filter(function(e){return e&&dLabels[e.d]});
+  ensureDurFitsEvs();renderCases();recalc();
+  bindCanvasTouch(document.getElementById('gwrap'),false);bindCanvasTouch(document.getElementById('cwrap'),true);
+  setupViewportFix();
+  window.addEventListener('resize',draw);
+  if(liveTimer)clearInterval(liveTimer);
+  liveTimer=setInterval(function(){tickLive(false)},1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tickLive(true)});
+  setTimeout(draw,60);
+}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+window.onerror=function(m){var el=document.getElementById('guideBar');if(el)el.textContent='エラー: '+m};
+try{init()}catch(err){var el=document.getElementById('guideBar');if(el)el.textContent='起動エラー: '+(err&&err.message?err.message:err)}
+</script></body></html>
